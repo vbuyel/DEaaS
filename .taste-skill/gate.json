@@ -1,0 +1,81 @@
+{
+ "start": "2026-12-05T13:18:32.336Z",
+ "round": 1,
+ "idle": 0,
+ "errors": 2,
+ "status": "error",
+ "history": [
+  {
+   "at": "2026-12-05T13:30:12.067Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 10,
+   "round": 1,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-05T13:32:52.564Z",
+   "mode": "manual",
+   "status": "error",
+   "fails": 0,
+   "round": 1,
+   "reused": false,
+   "stopHookActive": false
+  }
+ ],
+ "max": 3,
+ "marker": {
+  "page": "index.html",
+  "url": null,
+  "root": null,
+  "kind": "software",
+  "category": "Data quality operations",
+  "primary": "Order Data Quality Audit",
+  "rounds": 3,
+  "start": "2026-12-05T13:18:32.336Z",
+  "by": "gate.mjs --start"
+ },
+ "manual": true,
+ "roundKey": "1cf193535e591133:da39a3ee",
+ "roundFree": false,
+ "idleFree": false,
+ "blockKey": null,
+ "fp": "e088412f973121b6",
+ "page": "index.html",
+ "found": {
+  "fails": [],
+  "warns": [
+   {
+    "check": "copy-stat-strip",
+    "msg": "stat strip x2",
+    "fix": "a strip only of figures the brief gives (a price, hours, a count); otherwise put each number in the sentence it proves, or leave it out (references/copy-tells.md)",
+    "widths": [],
+    "from": "copy",
+    "where": "copy x2: \"99 / 74 / 96 / 98 / 9...\", \"99.5% / 99% / <15 min...\"",
+    "exact": false
+   },
+   {
+    "check": "copy-numbered",
+    "msg": "8 step numbers",
+    "fix": "number only steps that happen in order (references/copy-tells.md)",
+    "widths": [],
+    "from": "copy",
+    "where": "(the copy)",
+    "exact": false
+   }
+  ],
+  "crashed": [
+   "consistency.mjs could not walk 1440, 390"
+  ],
+  "seconds": {
+   "consistency": 42,
+   "layout": 17
+  }
+ },
+ "open": [],
+ "waived": [],
+ "warnCount": 2,
+ "at": "2026-12-05T13:32:52.565Z",
+ "note": "consistency.mjs could not walk 1440, 390"
+}

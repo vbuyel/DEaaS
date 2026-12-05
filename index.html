@@ -1,0 +1,617 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="sharp" data-buttons="tonal" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DEaaS: Data quality operations for digital product teams</title>
+<meta name="description" content="Independent data quality operator for analytics, review parsers, and billing streams. Verified DQS scoring, lineage, quarantine, and SLA from Minsk.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="DEaaS: Data quality operations for digital product teams">
+<meta property="og:description" content="Independent data quality operator for Google Analytics, Mixpanel, review parsers, and billing pipelines.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#ffffff">
+<!-- <link rel="canonical" href="https://deaas.example/"> -->
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400..700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<style>
+:root {
+  --p-bg: #ffffff; --p-surface: #eeeeee; --p-ink: #000000; --p-muted: #555555;
+  --p-accent: #1e4b8f; --p-accent-ink: #ffffff; --p-action: #1e4b8f; --p-action-ink: #ffffff;
+  --p-inv-bg: #000000; --p-inv-surface: #010101; --p-inv-ink: #ffffff; --p-inv-muted: #868686;
+  --p-inv-accent: #ffffff; --p-inv-accent-ink: #000000; --p-inv-action: #ffffff; --p-inv-action-ink: #000000;
+  --font-display: "Urbanist", system-ui, sans-serif;
+  --font-text: "Urbanist", system-ui, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 500;
+  --display-tracking: -0.03em;
+  --display-tracking-xl: -0.04em;
+}
+</style>
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="assets/backgrounds/backgrounds.js"></script>
+</head>
+<body>
+<!-- type: software
+     deal: hero film-video, nav nav-centre, close close-word, footer footer-dark, rhythm dark-band, buttons tonal, mark arc, palette brand (#FFFFFF / #000000 / #1E4B8F), type urbanist -->
+
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top" data-i18n="skip">Skip to content</a>
+    <a class="nav__logo" href="#top"><span class="mark" data-mark="arc" aria-hidden="true"></span>DEaaS</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item">
+        <a class="nav__link" href="#pipeline"><span data-i18n="nav.arch">Architecture</span> <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <div class="menu-col span-4">
+              <p class="t-label" data-i18n="nav.m1">Control layers</p>
+              <a href="#pillars"><b data-i18n="nav.m1a">Four guarantees</b><span data-i18n="nav.m1a_s">Accuracy, lineage, reliability, accountability</span></a>
+              <a href="#pipeline"><b data-i18n="nav.m1b">Operational stages</b><span data-i18n="nav.m1b_s">Eight steps from audit to ops</span></a>
+              <a href="#quality"><b data-i18n="nav.m1c">Quality Control Layer</b><span data-i18n="nav.m1c_s">Seven dimensions and hard publish blocks</span></a>
+            </div>
+            <div class="menu-col span-4">
+              <p class="t-label" data-i18n="nav.m2">Governance</p>
+              <a href="#lineage"><b data-i18n="nav.m2a">Data Lineage</b><span data-i18n="nav.m2a_s">Source to warehouse metric traceability</span></a>
+              <a href="#legal"><b data-i18n="nav.m2b">Storage compliance</b><span data-i18n="nav.m2b_s">Belarus Law 99-Z and GDPR residency</span></a>
+              <a href="#sla"><b data-i18n="nav.m2c">Measured SLA</b><span data-i18n="nav.m2c_s">Availability, freshness, and quality targets</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="#quality" data-i18n="nav.quality">Quality</a></div>
+      <div class="nav__item"><a class="nav__link" href="#legal" data-i18n="nav.compliance">Compliance</a></div>
+      <div class="nav__item"><a class="nav__link" href="#partners" data-i18n="nav.partners">Partners</a></div>
+      <div class="nav__item"><a class="nav__link" href="#sla" data-i18n="nav.sla">SLA</a></div>
+    </nav>
+    <div class="nav__actions">
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button class="lang-switch__btn" type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button class="lang-switch__btn" type="button" data-lang="ru" aria-pressed="false">RU</button>
+      </div>
+      <a class="btn btn--primary nav__cta" href="#audit" data-i18n="cta">Order Data Quality Audit</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO: GMA-inspired full-bleed background video -->
+  <section class="hero hero--video" data-enter aria-labelledby="hero-h">
+    <div class="hero__video-layer" aria-hidden="true">
+      <video class="hero__bg-video" autoplay muted loop playsinline poster="assets/img/team-pillars.jpg" data-hero-video>
+        <source src="mixkit-business-people-at-work-meeting-4809-hd-ready.mp4" type="video/mp4">
+      </video>
+      <div class="hero__scrim"></div>
+    </div>
+    <div class="wrap">
+      <div class="hero-text hero__vwrap">
+        <div class="hero__vbody">
+          <p class="hero__eyebrow" data-i18n="hero.eyebrow">Minsk, Belarus / 99.5% platform availability</p>
+          <h1 id="hero-h" data-i18n="hero.h1">Data quality control for tech teams</h1>
+          <p class="hero__lead" data-i18n="hero.lead">DEaaS verifies Google Analytics, Mixpanel, review parsers, and billing streams before broken numbers reach BI or ML.</p>
+          <div class="btn-row">
+            <a class="btn btn--primary hero__cta" href="#audit" data-i18n="cta">Order Data Quality Audit</a>
+            <button class="hero__pause" type="button" data-hero-pause aria-pressed="false" aria-label="Pause background video" data-i18n="hero.pause">Pause video</button>
+          </div>
+        </div>
+        <div class="hero__kpis" aria-label="Key operational metrics">
+          <div class="hero__kpi"><strong>99.5%</strong><span data-i18n="hero.k1">Platform SLA</span></div>
+          <div class="hero__kpi"><strong data-i18n="hero.k2v">95 to 100</strong><span data-i18n="hero.k2">Trusted DQS tier</span></div>
+          <div class="hero__kpi"><strong data-i18n="hero.k3v">&lt;15 min</strong><span data-i18n="hero.k3">Failure detection</span></div>
+          <div class="hero__kpi"><strong data-i18n="hero.k4v">BY 99-Z</strong><span data-i18n="hero.k4">Local data residency</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: FOUR PILLARS + PEOPLE -->
+  <section class="section" id="pillars" aria-labelledby="pillars-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="pillars-h"><span data-i18n="pillars.h2a">Four guarantees behind every dataset.</span> <span class="muted" data-i18n="pillars.h2b">Independent quality operations, not another warehouse build.</span></h2>
+      </div>
+      <div class="grid">
+        <div class="span-6 pillars-grid">
+          <article class="pillar-card">
+            <span class="pillar-card__metric" data-i18n="pillars.m1">100% pre-publish checks</span>
+            <h3 data-i18n="pillars.t1">Verified accuracy</h3>
+            <p data-i18n="pillars.p1">Every batch is reconciled across sources before dashboards or ML models read it.</p>
+          </article>
+          <article class="pillar-card">
+            <span class="pillar-card__metric" data-i18n="pillars.m2">Source to BI/ML trace</span>
+            <h3 data-i18n="pillars.t2">Full data lineage</h3>
+            <p data-i18n="pillars.p2">Track every metric back to raw GA4, Mixpanel, parser, or billing records.</p>
+          </article>
+          <article class="pillar-card">
+            <span class="pillar-card__metric" data-i18n="pillars.m3">Under 15 min detection</span>
+            <h3 data-i18n="pillars.t3">Operational reliability</h3>
+            <p data-i18n="pillars.p3">Pipeline failures trigger incident playbooks before leadership spots a broken report.</p>
+          </article>
+          <article class="pillar-card">
+            <span class="pillar-card__metric" data-i18n="pillars.m4">Monthly Quality Report</span>
+            <h3 data-i18n="pillars.t4">Contract accountability</h3>
+            <p data-i18n="pillars.p4">Written SLA commitments with independent acceptance separated from engineering.</p>
+          </article>
+        </div>
+        <div class="span-6 start-7">
+          <div class="media-frame split-photo-box">
+            <img src="assets/img/team-pillars.jpg" alt="Data engineering team reviewing pipeline architecture on laptops in an office" data-source="stand-in" data-subject="engineering team" width="1400" height="933" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: 8-STAGE OPERATIONAL PIPELINE (Dark inverted, clean static render) -->
+  <section class="section ground-inverse" id="pipeline" aria-labelledby="pipeline-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="pipeline-h"><span data-i18n="pipe.h2a">Eight stages wrapped in quality control.</span> <span class="muted" data-i18n="pipe.h2b">Bronze to Gold with zero silent data loss.</span></h2>
+      </div>
+      <div class="qcl-rail">
+        <span class="qcl-rail__label" data-i18n="pipe.rail">Quality Control Layer active across stages 01 to 08</span>
+        <div class="qcl-rail__icons">
+          <span class="ic-tile"><img class="ic ic-20" src="assets/icons/airflow.svg" alt="Apache Airflow" width="20" height="20"></span>
+          <span class="ic-tile"><img class="ic ic-20" src="assets/icons/python.svg" alt="Python" width="20" height="20"></span>
+          <span class="ic-tile"><img class="ic ic-20" src="assets/icons/dbt.svg" alt="dbt" width="20" height="20"></span>
+          <span class="ic-tile"><img class="ic ic-20" src="assets/icons/postgres.svg" alt="PostgreSQL" width="20" height="20"></span>
+          <span class="ic-tile"><img class="ic ic-20" src="assets/icons/google-analytics.svg" alt="Google Analytics" width="20" height="20"></span>
+          <span class="ic-tile"><img class="ic ic-20" src="assets/icons/mixpanel.svg" alt="Mixpanel" width="20" height="20"></span>
+        </div>
+      </div>
+      <div class="pipeline-grid">
+        <article class="pipe-card">
+          <div class="pipe-card__head"><span class="pipe-card__num">01</span><span class="pipe-card__tag" data-i18n="pipe.tag1">Entry</span></div>
+          <h3 data-i18n="pipe.t1">Discovery and Audit</h3>
+          <p data-i18n="pipe.p1">Source scan, risk map, and initial Data Quality Assessment.</p>
+        </article>
+        <article class="pipe-card">
+          <div class="pipe-card__head"><span class="pipe-card__num">02</span><span class="pipe-card__tag" data-i18n="pipe.tag2">Legal</span></div>
+          <h3 data-i18n="pipe.t2">Governance and Security</h3>
+          <p data-i18n="pipe.p2">Jurisdiction residency, RBAC, PII masking, and Governance Passport.</p>
+        </article>
+        <article class="pipe-card">
+          <div class="pipe-card__head"><span class="pipe-card__num">03</span><span class="pipe-card__tag">Bronze</span></div>
+          <h3 data-i18n="pipe.t3">Data Ingestion</h3>
+          <p data-i18n="pipe.p3">Airflow and Python connectors save immutable originals with checksums.</p>
+        </article>
+        <article class="pipe-card pipe-card--core">
+          <div class="pipe-card__head"><span class="pipe-card__num">04</span><span class="pipe-card__tag" data-i18n="pipe.tag4">Core Gate</span></div>
+          <h3 data-i18n="pipe.t4">Quality Control Layer</h3>
+          <p data-i18n="pipe.p4">Seven DQ dimensions, DQS 0 to 100 scoring, and hard publish blocks.</p>
+        </article>
+        <article class="pipe-card">
+          <div class="pipe-card__head"><span class="pipe-card__num">05</span><span class="pipe-card__tag">Silver</span></div>
+          <h3 data-i18n="pipe.t5">Processing and Quarantine</h3>
+          <p data-i18n="pipe.p5">Deduplication and normalization; failed rows move to Quarantine.</p>
+        </article>
+        <article class="pipe-card">
+          <div class="pipe-card__head"><span class="pipe-card__num">06</span><span class="pipe-card__tag">Gold</span></div>
+          <h3 data-i18n="pipe.t6">Data Modeling</h3>
+          <p data-i18n="pipe.p6">Unified business marts with approved formulas and schema docs.</p>
+        </article>
+        <article class="pipe-card">
+          <div class="pipe-card__head"><span class="pipe-card__num">07</span><span class="pipe-card__tag" data-i18n="pipe.tag7">Delivery</span></div>
+          <h3 data-i18n="pipe.t7">SQL, API, Feature Store</h3>
+          <p data-i18n="pipe.p7">Verified tables delivered to BI tools, analysts, and ML pipelines.</p>
+        </article>
+        <article class="pipe-card">
+          <div class="pipe-card__head"><span class="pipe-card__num">08</span><span class="pipe-card__tag">24/7 Ops</span></div>
+          <h3 data-i18n="pipe.t8">Continuous Quality Ops</h3>
+          <p data-i18n="pipe.p8">Live monitoring, incident response, and monthly Quality Reports.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: QUALITY CONTROL LAYER & HARD BLOCK -->
+  <section class="section" id="quality" aria-labelledby="quality-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="quality-h"><span data-i18n="qcl.h2a">Quality Control Layer and hard publish blocks.</span> <span class="muted" data-i18n="qcl.h2b">One critical mismatch stops release.</span></h2>
+      </div>
+      <div class="grid">
+        <div class="span-6">
+          <div class="qcl-panel">
+            <div class="qcl-panel__top">
+              <div>
+                <span class="t-label" data-i18n="qcl.dqs_label">Composite Data Quality Score</span>
+                <div class="dqs-score">94 / 100</div>
+              </div>
+              <div class="dqs-tiers">
+                <span class="status-badge status-badge--blocked" data-i18n="qcl.t_crit">0 to 79 Critical</span>
+                <span class="status-badge status-badge--controlled" data-i18n="qcl.t_ctrl">80 to 94 Controlled</span>
+                <span class="status-badge status-badge--trusted" data-i18n="qcl.t_trust">95 to 100 Trusted</span>
+              </div>
+            </div>
+            <div class="dq-bars">
+              <div class="dq-bar"><span class="dq-bar__name" data-i18n="qcl.d1">Completeness</span><div class="dq-bar__track"><div class="dq-bar__fill" style="width:99%"></div></div><span class="dq-bar__val">99</span></div>
+              <div class="dq-bar"><span class="dq-bar__name" data-i18n="qcl.d2">Accuracy</span><div class="dq-bar__track"><div class="dq-bar__fill dq-bar__fill--blocked" style="width:74%"></div></div><span class="dq-bar__val">74</span></div>
+              <div class="dq-bar"><span class="dq-bar__name" data-i18n="qcl.d3">Consistency</span><div class="dq-bar__track"><div class="dq-bar__fill" style="width:96%"></div></div><span class="dq-bar__val">96</span></div>
+              <div class="dq-bar"><span class="dq-bar__name" data-i18n="qcl.d4">Uniqueness</span><div class="dq-bar__track"><div class="dq-bar__fill" style="width:98%"></div></div><span class="dq-bar__val">98</span></div>
+              <div class="dq-bar"><span class="dq-bar__name" data-i18n="qcl.d5">Validity</span><div class="dq-bar__track"><div class="dq-bar__fill" style="width:97%"></div></div><span class="dq-bar__val">97</span></div>
+              <div class="dq-bar"><span class="dq-bar__name" data-i18n="qcl.d6">Timeliness</span><div class="dq-bar__track"><div class="dq-bar__fill" style="width:99%"></div></div><span class="dq-bar__val">99</span></div>
+              <div class="dq-bar"><span class="dq-bar__name" data-i18n="qcl.d7">Integrity</span><div class="dq-bar__track"><div class="dq-bar__fill" style="width:95%"></div></div><span class="dq-bar__val">95</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="span-6 start-7">
+          <div class="card inspector" data-tabs>
+            <div class="inspector__tabs" role="tablist" aria-label="Quality Gate views">
+              <button class="inspector__tab" type="button" role="tab" id="tab-block" aria-selected="true" aria-controls="panel-block" data-i18n="qcl.tab1">Hard Publish Block</button>
+              <button class="inspector__tab" type="button" role="tab" id="tab-quarantine" aria-selected="false" aria-controls="panel-quarantine" tabindex="-1" data-i18n="qcl.tab2">Quarantine Log (2)</button>
+            </div>
+            <div class="inspector__body" role="tabpanel" id="panel-block" aria-labelledby="tab-block">
+              <div class="mismatch-grid">
+                <div class="mismatch-box">
+                  <div class="mismatch-box__label" data-i18n="qcl.src1">Billing API orders</div>
+                  <div class="mismatch-box__val">120</div>
+                </div>
+                <div class="mismatch-box">
+                  <div class="mismatch-box__label" data-i18n="qcl.src2">CRM closed orders</div>
+                  <div class="mismatch-box__val">118</div>
+                </div>
+              </div>
+              <div class="block-banner">
+                <div><strong data-i18n="qcl.halt_t">Publication halted on gold_net_revenue</strong><br><span data-i18n="qcl.halt_s">Critical reconciliation delta: 2 missing orders</span></div>
+                <span class="status-badge status-badge--blocked" data-i18n="qcl.blocked">Blocked</span>
+              </div>
+              <p class="t-body" data-i18n="qcl.note1">Average DQS stays at 94, yet the hard reconciliation rule overrides the composite score until the 2 mismatched records are resolved.</p>
+            </div>
+            <div class="inspector__body" role="tabpanel" id="panel-quarantine" aria-labelledby="tab-quarantine" hidden>
+              <div class="q-table-wrap">
+                <table class="q-table">
+                  <thead>
+                    <tr><th data-i18n="qcl.th1">Record ID</th><th data-i18n="qcl.th2">Source</th><th data-i18n="qcl.th3">Rule failed</th><th data-i18n="qcl.th4">Action</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>ORD-88412</td><td>Billing API</td><td data-i18n="qcl.r1">Missing CRM match</td><td data-i18n="qcl.act">Quarantined</td></tr>
+                    <tr><td>ORD-88419</td><td>Billing API</td><td data-i18n="qcl.r2">Duplicate webhook</td><td data-i18n="qcl.act">Quarantined</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="t-body" data-i18n="qcl.note2">Faulty records are never silently dropped. Each quarantined row retains its Bronze payload, SHA-256 checksum, and audit history.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: INTERACTIVE DATA LINEAGE -->
+  <section class="section" id="lineage" aria-labelledby="lineage-h">
+    <div class="wrap" data-lineage>
+      <div class="section-head">
+        <h2 id="lineage-h"><span data-i18n="lin.h2a">Metric lineage from source to warehouse.</span> <span class="muted" data-i18n="lin.h2b">Select a Gold metric to trace its path.</span></h2>
+      </div>
+      <div class="lineage-controls" role="group" aria-label="Gold metric selector">
+        <button class="lineage-btn" type="button" data-lineage-metric="revenue" aria-pressed="true" data-i18n="lin.b1">Net Revenue</button>
+        <button class="lineage-btn" type="button" data-lineage-metric="sentiment" aria-pressed="false" data-i18n="lin.b2">Review Sentiment Index</button>
+        <button class="lineage-btn" type="button" data-lineage-metric="cohorts" aria-pressed="false" data-i18n="lin.b3">Active User Cohorts</button>
+      </div>
+      <div class="lineage-board">
+        <div class="lin-col">
+          <div class="lin-col__head" data-i18n="lin.c1">01 Sources</div>
+          <div class="lin-node" data-node="src-ga4"><div class="lin-node__title"><img class="ic ic-16" src="assets/icons/google-analytics.svg" alt="" width="16" height="16">Google Analytics 4</div><div class="lin-node__meta" data-i18n="lin.n1">Events and attribution</div></div>
+          <div class="lin-node" data-node="src-mixpanel"><div class="lin-node__title"><img class="ic ic-16" src="assets/icons/mixpanel.svg" alt="" width="16" height="16">Mixpanel</div><div class="lin-node__meta" data-i18n="lin.n2">Product funnels</div></div>
+          <div class="lin-node" data-node="src-reviews"><div class="lin-node__title"><img class="ic ic-16" src="assets/icons/python.svg" alt="" width="16" height="16"><span data-i18n="lin.n3t">Review Parser</span></div><div class="lin-node__meta" data-i18n="lin.n3">Reviews and comments</div></div>
+          <div class="lin-node" data-node="src-billing"><div class="lin-node__title"><img class="ic ic-16" src="assets/icons/postgres.svg" alt="" width="16" height="16">Billing API</div><div class="lin-node__meta" data-i18n="lin.n4">Invoices and refunds</div></div>
+        </div>
+        <div class="lin-col">
+          <div class="lin-col__head" data-i18n="lin.c2">02 Bronze Raw</div>
+          <div class="lin-node" data-node="brz-orders"><div class="lin-node__title">bronze_orders</div><div class="lin-node__meta" data-i18n="lin.n5">SHA-256 immutable</div></div>
+          <div class="lin-node" data-node="brz-reviews"><div class="lin-node__title">bronze_reviews_raw</div><div class="lin-node__meta" data-i18n="lin.n6">Parser JSON snapshots</div></div>
+          <div class="lin-node" data-node="brz-events"><div class="lin-node__title">bronze_product_events</div><div class="lin-node__meta" data-i18n="lin.n7">Airflow 15 min sync</div></div>
+        </div>
+        <div class="lin-col">
+          <div class="lin-col__head" data-i18n="lin.c3">03 Quality Gate + Silver</div>
+          <div class="lin-node" data-node="qcl-reconcile"><div class="lin-node__title" data-i18n="lin.n8t">Cross-source reconcile</div><div class="lin-node__meta" data-i18n="lin.n8">dbt + Soda hard rule</div></div>
+          <div class="lin-node" data-node="qcl-schema"><div class="lin-node__title" data-i18n="lin.n9t">Dedup and PII mask</div><div class="lin-node__meta">Great Expectations</div></div>
+          <div class="lin-node" data-node="qcl-freshness"><div class="lin-node__title" data-i18n="lin.n10t">Freshness and schema</div><div class="lin-node__meta" data-i18n="lin.n10">OpenLineage contract</div></div>
+        </div>
+        <div class="lin-col">
+          <div class="lin-col__head" data-i18n="lin.c4">04 Gold / Feature Store</div>
+          <div class="lin-node" data-node="gld-revenue"><div class="lin-node__title">gold_net_revenue</div><div class="lin-node__meta" data-i18n="lin.n11">BI and Finance SQL</div></div>
+          <div class="lin-node" data-node="gld-sentiment"><div class="lin-node__title">gold_review_sentiment</div><div class="lin-node__meta" data-i18n="lin.n12">Product Voice Mart</div></div>
+          <div class="lin-node" data-node="gld-cohorts"><div class="lin-node__title">feature_active_cohorts</div><div class="lin-node__meta">ML Feature Store API</div></div>
+        </div>
+      </div>
+      <div class="lineage-summary">
+        <span class="lineage-summary__path" data-lineage-summary>Billing API + GA4 -> bronze_orders -> Quality Gate (120 vs 118 rule) -> gold_net_revenue</span>
+        <span class="status-badge status-badge--trusted" data-lineage-badge>DQS 98 / Trusted</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 6: LEGAL & DATA STORAGE COMPLIANCE (Belarus Law 99-Z + GDPR) -->
+  <section class="section" id="legal" aria-labelledby="legal-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="legal-h"><span data-i18n="leg.h2a">Legal architecture for personal data storage.</span> <span class="muted" data-i18n="leg.h2b">Built for Belarus Law 99-Z and cross-border compliance.</span></h2>
+      </div>
+      <div class="grid">
+        <div class="span-6">
+          <div class="card passport" data-tabs>
+            <div class="passport__head">
+              <span data-i18n="leg.head">Security and Governance Passport</span>
+              <span>BY 99-Z / GDPR</span>
+            </div>
+            <div class="passport__tabs" role="tablist" aria-label="Legal compliance modules">
+              <button class="passport__tab" type="button" role="tab" id="tab-law" aria-selected="true" aria-controls="panel-law" data-i18n="leg.t1">Belarus Law 99-Z</button>
+              <button class="passport__tab" type="button" role="tab" id="tab-residency" aria-selected="false" aria-controls="panel-residency" tabindex="-1" data-i18n="leg.t2">Data Residency</button>
+              <button class="passport__tab" type="button" role="tab" id="tab-pii" aria-selected="false" aria-controls="panel-pii" tabindex="-1" data-i18n="leg.t3">PII Masking and RBAC</button>
+              <button class="passport__tab" type="button" role="tab" id="tab-auditlog" aria-selected="false" aria-controls="panel-auditlog" tabindex="-1" data-i18n="leg.t4">Audit Trail</button>
+            </div>
+            <div class="passport__body" role="tabpanel" id="panel-law" aria-labelledby="tab-law">
+              <h3 data-i18n="leg.p1_h">Law of the Republic of Belarus No. 99-Z</h3>
+              <p data-i18n="leg.p1_b">Clear separation between Data Controller (client) and Authorized Processor (DEaaS) under a formal Data Processing Agreement.</p>
+              <ul class="passport__facts">
+                <li><span data-i18n="leg.p1_f1">Statutory framework</span><strong data-i18n="leg.p1_v1">Law No. 99-Z (Belarus)</strong></li>
+                <li><span data-i18n="leg.p1_f2">Legal role boundary</span><strong data-i18n="leg.p1_v2">Controller / Processor DPA</strong></li>
+                <li><span data-i18n="leg.p1_f3">Subject rights deletion</span><strong data-i18n="leg.p1_v3">Propagated to Bronze and Silver</strong></li>
+              </ul>
+            </div>
+            <div class="passport__body" role="tabpanel" id="panel-residency" aria-labelledby="tab-residency" hidden>
+              <h3 data-i18n="leg.p2_h">Isolated jurisdiction storage</h3>
+              <p data-i18n="leg.p2_b">Data stays inside the legal perimeter required by client jurisdiction in Belarus or EU without uncontrolled cross-border transfers.</p>
+              <ul class="passport__facts">
+                <li><span data-i18n="leg.p2_f1">Primary deployment</span><strong data-i18n="leg.p2_v1">Belarus / EU isolated VPC</strong></li>
+                <li><span data-i18n="leg.p2_f2">Cross-border transfer</span><strong data-i18n="leg.p2_v2">Blocked by network policy</strong></li>
+                <li><span data-i18n="leg.p2_f3">Encryption at rest</span><strong>AES-256 / TLS 1.3</strong></li>
+              </ul>
+            </div>
+            <div class="passport__body" role="tabpanel" id="panel-pii" aria-labelledby="tab-pii" hidden>
+              <h3 data-i18n="leg.p3_h">PII minimization before analytics</h3>
+              <p data-i18n="leg.p3_b">User identifiers from GA4, Mixpanel, and review parsers are hashed or tokenized before Silver and Gold tables are exposed.</p>
+              <ul class="passport__facts">
+                <li><span data-i18n="leg.p3_f1">Raw PII in Gold marts</span><strong data-i18n="leg.p3_v1">0 fields exposed</strong></li>
+                <li><span data-i18n="leg.p3_f2">Access model</span><strong data-i18n="leg.p3_v2">Least-privilege RBAC</strong></li>
+                <li><span data-i18n="leg.p3_f3">Key management</span><strong data-i18n="leg.p3_v3">Client-owned KMS ready</strong></li>
+              </ul>
+            </div>
+            <div class="passport__body" role="tabpanel" id="panel-auditlog" aria-labelledby="tab-auditlog" hidden>
+              <h3 data-i18n="leg.p4_h">Immutable compliance log</h3>
+              <p data-i18n="leg.p4_b">Every schema change, access event, and quarantine action is signed and stored for internal security or regulatory inspection.</p>
+              <ul class="passport__facts">
+                <li><span data-i18n="leg.p4_f1">Bronze integrity</span><strong data-i18n="leg.p4_v1">SHA-256 batch checksums</strong></li>
+                <li><span data-i18n="leg.p4_f2">Log retention</span><strong data-i18n="leg.p4_v2">Configurable 12 to 60 months</strong></li>
+                <li><span data-i18n="leg.p4_f3">Deliverable</span><strong data-i18n="leg.p4_v3">Security and Governance Passport</strong></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="span-6 start-7">
+          <div class="media-frame split-photo-box">
+            <img src="assets/img/legal-compliance.jpg" alt="Technical and compliance specialists discussing data storage architecture in an office" data-source="stand-in" data-subject="compliance meeting" width="1400" height="1050" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 7: POTENTIAL PARTNERS -->
+  <section class="section" id="partners" aria-labelledby="partners-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="partners-h"><span data-i18n="part.h2a">Potential partners.</span> <span class="muted" data-i18n="part.h2b">Where data quality fixes unexpected app results.</span></h2>
+      </div>
+      <div class="grid">
+        <div class="span-6">
+          <div class="partner-tracks">
+            <article class="partner-row">
+              <div class="partner-row__brand"><span class="partner-logo-slot"><img class="ic ic-20" src="assets/icons/spotify.svg" alt="" width="20" height="20"></span><h3>Spotify</h3></div>
+              <span data-i18n="part.s1">Recommendation drift and track metadata quality</span>
+            </article>
+            <article class="partner-row">
+              <div class="partner-row__brand"><span class="partner-logo-slot"><img class="partner-logo-img" src="assets/icons/yandex-fav.png" alt="" width="20" height="20"></span><h3>Yandex</h3></div>
+              <span data-i18n="part.s2">Delivery ETA, catalog reviews, and regional cloud</span>
+            </article>
+            <article class="partner-row">
+              <div class="partner-row__brand"><span class="partner-logo-slot"><img class="partner-logo-img" src="assets/icons/hosterby.png" alt="" width="20" height="20"></span><h3>hoster.by</h3></div>
+              <span data-i18n="part.s3">Belarus Law 99-Z compliant local storage contour</span>
+            </article>
+            <article class="partner-row">
+              <div class="partner-row__brand"><span class="partner-logo-slot"><img class="ic ic-20" src="assets/icons/bookingdotcom.svg" alt="" width="20" height="20"></span><h3>Booking.com</h3></div>
+              <span data-i18n="part.s4">Listing availability and checkout price reconciliation</span>
+            </article>
+            <article class="partner-row">
+              <div class="partner-row__brand"><img class="partner-wordmark" src="assets/icons/uber.svg" alt="Uber" width="44" height="16"><h3 class="sr-only">Uber</h3></div>
+              <span data-i18n="part.s5">Fare quote vs billing checks and ETA timeliness</span>
+            </article>
+            <article class="partner-row">
+              <div class="partner-row__brand"><span class="partner-logo-slot"><img class="partner-logo-img" src="assets/icons/wildberries.png" alt="" width="20" height="20"></span><h3>Wildberries</h3></div>
+              <span data-i18n="part.s6">SKU specs, search relevance, and review parser hygiene</span>
+            </article>
+          </div>
+        </div>
+        <div class="span-6 start-7">
+          <div class="media-frame split-photo-box">
+            <img src="assets/img/partners-collab.jpg" alt="Partner teams mapping integration workflows at a whiteboard with laptops" data-source="stand-in" data-subject="partner workshop" width="1400" height="933" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 8: CONTINUOUS OPERATIONS & SLA (Dark inverted) -->
+  <section class="section ground-inverse" id="sla" aria-labelledby="sla-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="sla-h"><span data-i18n="sla.h2a">Measured SLA and monthly quality reports.</span> <span class="muted" data-i18n="sla.h2b">Availability, freshness, and quality tracked separately.</span></h2>
+      </div>
+      <div class="grid">
+        <div class="span-6">
+          <div class="sla-grid">
+            <article class="sla-card sla-card--accent">
+              <span class="sla-cat" data-i18n="sla.c1">Availability</span>
+              <strong class="sla-value">99.5%</strong>
+              <span class="sla-label" data-i18n="sla.l1">Platform uptime commitment</span>
+            </article>
+            <article class="sla-card">
+              <span class="sla-cat" data-i18n="sla.c2">Freshness</span>
+              <strong class="sla-value">&ge;99%</strong>
+              <span class="sla-label" data-i18n="sla.l2">Scheduled pipeline run success</span>
+            </article>
+            <article class="sla-card">
+              <span class="sla-cat" data-i18n="sla.c3">Quality detection</span>
+              <strong class="sla-value" data-i18n="sla.v3">&lt;15 min</strong>
+              <span class="sla-label" data-i18n="sla.l3">Critical anomaly detection window</span>
+            </article>
+            <article class="sla-card">
+              <span class="sla-cat" data-i18n="sla.c4">Incident response</span>
+              <strong class="sla-value" data-i18n="sla.v4">&lt;30 min</strong>
+              <span class="sla-label" data-i18n="sla.l4">On-call engineer reaction time</span>
+            </article>
+          </div>
+          <div class="sla-report-box">
+            <span data-i18n="sla.rep">Monthly Quality Report: DQS trend, quarantine incidents, and SLA compliance score.</span>
+            <span class="status-badge status-badge--trusted">24/7 Ops</span>
+          </div>
+        </div>
+        <div class="span-6 start-7">
+          <div class="media-frame split-photo-box">
+            <img src="assets/img/ops-monitoring.jpg" alt="Operations engineers inspecting live pipeline code and telemetry on dual displays" data-source="stand-in" data-subject="operations monitoring" width="1400" height="933" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 9: ORDER DATA QUALITY AUDIT -->
+  <section class="section" id="audit" aria-labelledby="audit-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="audit-h"><span data-i18n="aud.h2a">Order a Data Quality Audit.</span> <span class="muted" data-i18n="aud.h2b">Start with a baseline assessment of your live sources.</span></h2>
+      </div>
+      <div class="grid">
+        <div class="span-6">
+          <div class="audit-steps">
+            <div class="audit-step"><span data-i18n="aud.s1n">Step 01</span><strong data-i18n="aud.s1">Source scan</strong></div>
+            <div class="audit-step"><span data-i18n="aud.s2n">Step 02</span><strong data-i18n="aud.s2">Risk map</strong></div>
+            <div class="audit-step"><span data-i18n="aud.s3n">Step 03</span><strong data-i18n="aud.s3">DQS baseline</strong></div>
+          </div>
+          <form class="booking-form audit-form" action="mailto:audit@deaas.example" method="post" enctype="text/plain" novalidate>
+            <div class="audit-form__row">
+              <div class="field">
+                <label for="f-name" data-i18n="aud.l1">Full name</label>
+                <input id="f-name" name="name" type="text" autocomplete="name" required>
+                <p class="field__error" id="err-name" aria-live="polite"></p>
+              </div>
+              <div class="field">
+                <label for="f-email" data-i18n="aud.l2">Work email</label>
+                <input id="f-email" name="email" type="email" autocomplete="email" required>
+                <p class="field__error" id="err-email" aria-live="polite"></p>
+              </div>
+            </div>
+            <div class="audit-form__row">
+              <div class="field">
+                <label for="f-company" data-i18n="aud.l3">Company</label>
+                <input id="f-company" name="company" type="text" autocomplete="organization" required>
+                <p class="field__error" id="err-company" aria-live="polite"></p>
+              </div>
+              <div class="field">
+                <label for="f-sources" data-i18n="aud.l4">Primary data sources</label>
+                <select id="f-sources" name="sources" required>
+                  <option value="GA4 and Mixpanel" data-i18n="aud.o1">GA4 and Mixpanel</option>
+                  <option value="Review and comment parsers" data-i18n="aud.o2">Review and comment parsers</option>
+                  <option value="Billing, CRM, and API" data-i18n="aud.o3">Billing, CRM, and API</option>
+                  <option value="Partner integration inquiry" data-i18n="aud.o4">Partner integration inquiry</option>
+                </select>
+                <p class="field__error" id="err-sources" aria-live="polite"></p>
+              </div>
+            </div>
+            <div>
+              <button class="btn btn--primary" type="submit" data-i18n="cta">Order Data Quality Audit</button>
+            </div>
+            <p class="form__status" role="status" data-form-status></p>
+            <p class="audit-form__note" data-i18n="aud.note">Our engineering team in Minsk responds within one business day.</p>
+          </form>
+        </div>
+        <div class="span-6 start-7">
+          <div class="media-frame split-photo-box">
+            <img src="assets/img/audit-session.jpg" alt="Two specialists reviewing data architecture on laptops during an audit session" data-source="stand-in" data-subject="audit consultation" width="1400" height="933" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- FOOTER (dealt: close-word + footer-dark, exact starter.html structure) -->
+<footer class="footer closing footer--dark ground-inverse" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--word">
+      <div class="section-head--split">
+        <div>
+          <h2 id="close-h" data-i18n="ft.h2">Verify every number before publication.</h2>
+          <p class="t-lead" data-i18n="ft.lead">Independent data quality operations built in Minsk, Belarus.</p>
+        </div>
+        <a class="btn btn--primary" href="#audit"><span data-i18n="cta">Order Data Quality Audit</span><svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      </div>
+      <p class="close__word" aria-hidden="true">DEaaS</p>
+    </div>
+
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="#top"><span class="mark" data-mark="arc" aria-hidden="true"></span>DEaaS</a>
+          <p class="footer__lede" data-i18n="ft.lede">Trusted data quality infrastructure for digital teams in Minsk, Belarus.</p>
+        </div>
+        <div class="span-2 start-7 footer__col">
+          <h3 data-i18n="ft.c1">Platform</h3>
+          <ul>
+            <li><a href="#pillars" data-i18n="nav.m1a">Four guarantees</a></li>
+            <li><a href="#pipeline" data-i18n="ft.l2">Eight stages</a></li>
+            <li><a href="#quality" data-i18n="nav.m1c">Quality Control Layer</a></li>
+            <li><a href="#lineage" data-i18n="nav.m2a">Data Lineage</a></li>
+          </ul>
+        </div>
+        <div class="span-2 footer__col">
+          <h3 data-i18n="nav.m2">Governance</h3>
+          <ul>
+            <li><a href="#legal" data-i18n="leg.t1">Belarus Law 99-Z</a></li>
+            <li><a href="#partners" data-i18n="nav.partners">Partners</a></li>
+            <li><a href="#sla" data-i18n="nav.m2c">Measured SLA</a></li>
+            <li><a href="#audit" data-i18n="ft.l8">Data Quality Audit</a></li>
+          </ul>
+        </div>
+        <div class="span-2 footer__col">
+          <h3 data-i18n="ft.c3">Location</h3>
+          <ul>
+            <li><a href="#audit" data-i18n="ft.loc">Minsk, Belarus</a></li>
+            <li><a href="#legal" data-i18n="ft.cont">BY and EU contours</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 DEaaS</span>
+        <details class="credits">
+          <summary data-i18n="ft.cred">Photographs via Unsplash. Product names and logos are trademarks of their owners.</summary>
+          <p data-i18n="ft.cred_p">Editorial photography licensed under the Unsplash License. Background video from Mixkit. Third-party marks belong to their respective owners.</p>
+        </details>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+<script src="app.js" defer></script>
+</body>
+</html>
