@@ -15,16 +15,18 @@
   --mono: var(--font-mono, "DM Mono", ui-monospace, monospace);
 }
 
-/* One-section-per-screen rhythm matching design-taste-frontend */
+/* Compact, balanced section rhythm without oversized empty gaps */
 main > section.section {
   height: auto;
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding-top: 84px;
-  padding-bottom: 72px;
+  min-height: 0;
+  display: block;
+  padding-top: 68px;
+  padding-bottom: 56px;
   scroll-margin-top: 72px;
+}
+
+main > section.section:not(.ground-inverse) + section.section:not(.ground-inverse) {
+  padding-top: 48px;
 }
 
 main > section.section .section-head {
@@ -1394,10 +1396,13 @@ footer.closing {
    TECHNICAL SUBPAGES: HERO, STACK PANEL & CROSS-LINKS
    ========================================================================== */
 .subpage-hero {
+  height: auto;
+  min-height: 0;
   background: var(--brand-navy);
   color: var(--brand-white);
-  display: flex;
-  align-items: center;
+  display: block;
+  padding-top: 108px;
+  padding-bottom: 56px;
 }
 
 .subpage-hero__inner {
@@ -1405,7 +1410,7 @@ footer.closing {
   display: flex;
   flex-direction: column;
   gap: var(--s-5);
-  padding: var(--s-7) 0;
+  padding: 0;
 }
 
 .subpage-hero h1 {
@@ -1529,9 +1534,18 @@ footer.closing {
 
 @media (max-width: 639px) {
   main > section.section {
-    padding-top: 68px;
-    padding-bottom: 48px;
+    padding-top: 52px;
+    padding-bottom: 40px;
     scroll-margin-top: 56px;
+  }
+
+  main > section.section:not(.ground-inverse) + section.section:not(.ground-inverse) {
+    padding-top: 36px;
+  }
+
+  .subpage-hero {
+    padding-top: 84px;
+    padding-bottom: 40px;
   }
 
   main > section.section .section-head {
