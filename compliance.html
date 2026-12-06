@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-type="software" data-radius="sharp" data-buttons="tonal" data-motion>
+<html lang="en" data-page="compliance" data-type="software" data-radius="sharp" data-buttons="tonal" data-motion>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -48,17 +48,21 @@
 
 <header class="nav nav--centre">
   <div class="wrap nav__bar">
-    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="skip-link" href="#top" data-i18n="skip">Skip to content</a>
     <a class="nav__logo" href="index.html"><span class="mark" data-mark="arc" aria-hidden="true"></span>DEaaS</a>
     <nav class="nav__links" aria-label="Main">
-      <div class="nav__item"><a class="nav__link" href="index.html#capabilities">Our Services</a></div>
-      <div class="nav__item"><a class="nav__link" href="index.html#why-us">Why DEaaS</a></div>
-      <div class="nav__item"><a class="nav__link" href="architecture.html">Architecture</a></div>
-      <div class="nav__item"><a class="nav__link" href="quality.html">Quality &amp; Lineage</a></div>
-      <div class="nav__item"><a class="nav__link is-current" href="compliance.html" aria-current="page">Compliance &amp; SLA</a></div>
+      <div class="nav__item"><a class="nav__link" href="index.html#capabilities" data-i18n="nav.services">Our Services</a></div>
+      <div class="nav__item"><a class="nav__link" href="index.html#why-us" data-i18n="nav.why">Why DEaaS</a></div>
+      <div class="nav__item"><a class="nav__link" href="architecture.html" data-i18n="nav.arch">Architecture</a></div>
+      <div class="nav__item"><a class="nav__link" href="quality.html" data-i18n="nav.quality">Quality &amp; Lineage</a></div>
+      <div class="nav__item"><a class="nav__link is-current" href="compliance.html" aria-current="page" data-i18n="nav.compliance">Compliance &amp; SLA</a></div>
     </nav>
     <div class="nav__actions">
-      <a class="btn btn--primary nav__cta" href="index.html#audit">Order Data Audit</a>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button class="lang-switch__btn" type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button class="lang-switch__btn" type="button" data-lang="ru" aria-pressed="false">RU</button>
+      </div>
+      <a class="btn btn--primary nav__cta" href="index.html#audit" data-i18n="cta">Order Data Audit</a>
     </div>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
       <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
@@ -71,12 +75,12 @@
   <section class="hero subpage-hero ground-inverse" data-enter aria-labelledby="hero-h">
     <div class="wrap">
       <div class="subpage-hero__inner">
-        <p class="hero__eyebrow">Data Engineering / Belarus Law 99-Z &amp; GDPR / 99.5% Platform SLA</p>
-        <h1 id="hero-h">Legal data storage and measured SLA</h1>
-        <p class="hero__lead">Isolated regional data residency, zero raw PII in Gold tables, signed compliance trails, and separate contractual targets for uptime, freshness, and response.</p>
+        <p class="hero__eyebrow" data-i18n="comp.eyebrow">Data Engineering / Belarus Law 99-Z &amp; GDPR / 99.5% Platform SLA</p>
+        <h1 id="hero-h" data-i18n="comp.h1">Legal data storage and measured SLA</h1>
+        <p class="hero__lead" data-i18n="comp.lead">Isolated regional data residency, zero raw PII in Gold tables, signed compliance trails, and separate contractual targets for uptime, freshness, and response.</p>
         <div class="btn-row">
-          <a class="btn btn--primary hero__cta" href="index.html#audit">Order Data Audit</a>
-          <a class="subpage-hero__back" href="index.html">Return to business overview</a>
+          <a class="btn btn--primary hero__cta" href="index.html#audit" data-i18n="cta">Order Data Audit</a>
+          <a class="subpage-hero__back" href="index.html" data-i18n="sub.back">Return to business overview</a>
         </div>
       </div>
     </div>
@@ -86,55 +90,55 @@
   <section class="section" id="legal" aria-labelledby="legal-h">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="legal-h">Legal architecture for personal data storage. <span class="muted">Built for Belarus Law 99-Z and cross-border compliance.</span></h2>
+        <h2 id="legal-h"><span data-i18n="leg.h2a">Legal architecture for personal data storage.</span> <span class="muted" data-i18n="leg.h2b">Built for Belarus Law 99-Z and cross-border compliance.</span></h2>
       </div>
       <div class="grid">
         <div class="span-6">
           <div class="card passport" data-tabs>
             <div class="passport__head">
-              <span>Security and Governance Passport</span>
+              <span data-i18n="leg.head">Security and Governance Passport</span>
               <span>BY 99-Z / GDPR</span>
             </div>
             <div class="passport__tabs" role="tablist" aria-label="Legal compliance modules">
-              <button class="passport__tab" type="button" role="tab" id="tab-law" aria-selected="true" aria-controls="panel-law">Belarus Law 99-Z</button>
-              <button class="passport__tab" type="button" role="tab" id="tab-residency" aria-selected="false" aria-controls="panel-residency" tabindex="-1">Data Residency</button>
-              <button class="passport__tab" type="button" role="tab" id="tab-pii" aria-selected="false" aria-controls="panel-pii" tabindex="-1">PII Masking and RBAC</button>
-              <button class="passport__tab" type="button" role="tab" id="tab-auditlog" aria-selected="false" aria-controls="panel-auditlog" tabindex="-1">Audit Trail</button>
+              <button class="passport__tab" type="button" role="tab" id="tab-law" aria-selected="true" aria-controls="panel-law" data-i18n="leg.t1">Belarus Law 99-Z</button>
+              <button class="passport__tab" type="button" role="tab" id="tab-residency" aria-selected="false" aria-controls="panel-residency" tabindex="-1" data-i18n="leg.t2">Data Residency</button>
+              <button class="passport__tab" type="button" role="tab" id="tab-pii" aria-selected="false" aria-controls="panel-pii" tabindex="-1" data-i18n="leg.t3">PII Masking and RBAC</button>
+              <button class="passport__tab" type="button" role="tab" id="tab-auditlog" aria-selected="false" aria-controls="panel-auditlog" tabindex="-1" data-i18n="leg.t4">Audit Trail</button>
             </div>
             <div class="passport__body" role="tabpanel" id="panel-law" aria-labelledby="tab-law">
-              <h3>Law of the Republic of Belarus No. 99-Z</h3>
-              <p>Clear separation between Data Controller (client) and Authorized Processor (DEaaS) under a formal Data Processing Agreement.</p>
+              <h3 data-i18n="leg.p1_h">Law of the Republic of Belarus No. 99-Z</h3>
+              <p data-i18n="leg.p1_b">Clear separation between Data Controller (client) and Authorized Processor (DEaaS) under a formal Data Processing Agreement.</p>
               <ul class="passport__facts">
-                <li><span>Statutory framework</span><strong>Law No. 99-Z (Belarus)</strong></li>
-                <li><span>Legal role boundary</span><strong>Controller / Processor DPA</strong></li>
-                <li><span>Subject rights deletion</span><strong>Propagated to Bronze and Silver</strong></li>
+                <li><span data-i18n="leg.p1_f1">Statutory framework</span><strong data-i18n="leg.p1_v1">Law No. 99-Z (Belarus)</strong></li>
+                <li><span data-i18n="leg.p1_f2">Legal role boundary</span><strong data-i18n="leg.p1_v2">Controller / Processor DPA</strong></li>
+                <li><span data-i18n="leg.p1_f3">Subject rights deletion</span><strong data-i18n="leg.p1_v3">Propagated to Bronze and Silver</strong></li>
               </ul>
             </div>
             <div class="passport__body" role="tabpanel" id="panel-residency" aria-labelledby="tab-residency" hidden>
-              <h3>Isolated jurisdiction storage</h3>
-              <p>Data stays inside the legal perimeter required by client jurisdiction in Belarus or EU without uncontrolled cross-border transfers.</p>
+              <h3 data-i18n="leg.p2_h">Isolated jurisdiction storage</h3>
+              <p data-i18n="leg.p2_b">Data stays inside the legal perimeter required by client jurisdiction in Belarus or EU without uncontrolled cross-border transfers.</p>
               <ul class="passport__facts">
-                <li><span>Primary deployment</span><strong>Belarus / EU isolated VPC</strong></li>
-                <li><span>Cross-border transfer</span><strong>Blocked by network policy</strong></li>
-                <li><span>Encryption at rest</span><strong>AES-256 / TLS 1.3</strong></li>
+                <li><span data-i18n="leg.p2_f1">Primary deployment</span><strong data-i18n="leg.p2_v1">Belarus / EU isolated VPC</strong></li>
+                <li><span data-i18n="leg.p2_f2">Cross-border transfer</span><strong data-i18n="leg.p2_v2">Blocked by network policy</strong></li>
+                <li><span data-i18n="leg.p2_f3">Encryption at rest</span><strong>AES-256 / TLS 1.3</strong></li>
               </ul>
             </div>
             <div class="passport__body" role="tabpanel" id="panel-pii" aria-labelledby="tab-pii" hidden>
-              <h3>PII minimization before analytics</h3>
-              <p>User identifiers from GA4, Mixpanel, and review parsers are hashed or tokenized before Silver and Gold tables are exposed.</p>
+              <h3 data-i18n="leg.p3_h">PII minimization before analytics</h3>
+              <p data-i18n="leg.p3_b">User identifiers from GA4, Mixpanel, and review parsers are hashed or tokenized before Silver and Gold tables are exposed.</p>
               <ul class="passport__facts">
-                <li><span>Raw PII in Gold marts</span><strong>0 fields exposed</strong></li>
-                <li><span>Access model</span><strong>Least-privilege RBAC</strong></li>
-                <li><span>Key management</span><strong>Client-owned KMS ready</strong></li>
+                <li><span data-i18n="leg.p3_f1">Raw PII in Gold marts</span><strong data-i18n="leg.p3_v1">0 fields exposed</strong></li>
+                <li><span data-i18n="leg.p3_f2">Access model</span><strong data-i18n="leg.p3_v2">Least-privilege RBAC</strong></li>
+                <li><span data-i18n="leg.p3_f3">Key management</span><strong data-i18n="leg.p3_v3">Client-owned KMS ready</strong></li>
               </ul>
             </div>
             <div class="passport__body" role="tabpanel" id="panel-auditlog" aria-labelledby="tab-auditlog" hidden>
-              <h3>Immutable compliance log</h3>
-              <p>Every schema change, access event, and quarantine action is signed and stored for internal security or regulatory inspection.</p>
+              <h3 data-i18n="leg.p4_h">Immutable compliance log</h3>
+              <p data-i18n="leg.p4_b">Every schema change, access event, and quarantine action is signed and stored for internal security or regulatory inspection.</p>
               <ul class="passport__facts">
-                <li><span>Bronze integrity</span><strong>SHA-256 batch checksums</strong></li>
-                <li><span>Log retention</span><strong>Configurable 12 to 60 months</strong></li>
-                <li><span>Deliverable</span><strong>Security and Governance Passport</strong></li>
+                <li><span data-i18n="leg.p4_f1">Bronze integrity</span><strong data-i18n="leg.p4_v1">SHA-256 batch checksums</strong></li>
+                <li><span data-i18n="leg.p4_f2">Log retention</span><strong data-i18n="leg.p4_v2">Configurable 12 to 60 months</strong></li>
+                <li><span data-i18n="leg.p4_f3">Deliverable</span><strong data-i18n="leg.p4_v3">Security and Governance Passport</strong></li>
               </ul>
             </div>
           </div>
@@ -152,34 +156,34 @@
   <section class="section ground-inverse" id="sla" aria-labelledby="sla-h">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="sla-h">Measured SLA and monthly quality reports. <span class="muted">Availability, freshness, and quality tracked separately.</span></h2>
+        <h2 id="sla-h"><span data-i18n="sla.h2a">Measured SLA and monthly quality reports.</span> <span class="muted" data-i18n="sla.h2b">Availability, freshness, and quality tracked separately.</span></h2>
       </div>
       <div class="grid">
         <div class="span-6">
           <div class="sla-grid">
             <article class="sla-card sla-card--accent">
-              <span class="sla-cat">Availability</span>
+              <span class="sla-cat" data-i18n="sla.c1">Availability</span>
               <strong class="sla-value">99.5%</strong>
-              <span class="sla-label">Platform uptime commitment</span>
+              <span class="sla-label" data-i18n="sla.l1">Platform uptime commitment</span>
             </article>
             <article class="sla-card">
-              <span class="sla-cat">Freshness</span>
+              <span class="sla-cat" data-i18n="sla.c2">Freshness</span>
               <strong class="sla-value">&ge;99%</strong>
-              <span class="sla-label">Scheduled pipeline run success</span>
+              <span class="sla-label" data-i18n="sla.l2">Scheduled pipeline run success</span>
             </article>
             <article class="sla-card">
-              <span class="sla-cat">Quality detection</span>
-              <strong class="sla-value">&lt;15 min</strong>
-              <span class="sla-label">Critical anomaly detection window</span>
+              <span class="sla-cat" data-i18n="sla.c3">Quality detection</span>
+              <strong class="sla-value" data-i18n="sla.v3">&lt;15 min</strong>
+              <span class="sla-label" data-i18n="sla.l3">Critical anomaly detection window</span>
             </article>
             <article class="sla-card">
-              <span class="sla-cat">Incident response</span>
-              <strong class="sla-value">&lt;30 min</strong>
-              <span class="sla-label">On-call engineer reaction time</span>
+              <span class="sla-cat" data-i18n="sla.c4">Incident response</span>
+              <strong class="sla-value" data-i18n="sla.v4">&lt;30 min</strong>
+              <span class="sla-label" data-i18n="sla.l4">On-call engineer reaction time</span>
             </article>
           </div>
           <div class="sla-report-box">
-            <span>Monthly Quality Report: DQS trend, quarantine incidents, and SLA compliance score.</span>
+            <span data-i18n="sla.rep">Monthly Quality Report: DQS trend, quarantine incidents, and SLA compliance score.</span>
             <span class="status-badge status-badge--trusted">24/7 Ops</span>
           </div>
         </div>
@@ -198,10 +202,10 @@
     <div class="closing__cta close--word">
       <div class="section-head--split">
         <div>
-          <h2 id="close-h">Verify every number before leadership sees it.</h2>
-          <p class="t-lead">Independent data quality operations built in Minsk, Belarus.</p>
+          <h2 id="close-h" data-i18n="ft.h2">Verify every number before leadership sees it.</h2>
+          <p class="t-lead" data-i18n="ft.lead">Independent data quality operations based in Minsk, Belarus.</p>
         </div>
-        <a class="btn btn--primary" href="index.html#audit"><span>Order Data Audit</span><svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+        <a class="btn btn--primary" href="index.html#audit"><span data-i18n="cta">Order Data Audit</span><svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
       </div>
       <p class="close__word" aria-hidden="true">DEaaS</p>
     </div>
@@ -210,39 +214,39 @@
       <div class="grid">
         <div class="span-4 stack-4">
           <a class="nav__logo" href="index.html"><span class="mark" data-mark="arc" aria-hidden="true"></span>DEaaS</a>
-          <p class="footer__lede">Independent data quality operator for businesses in Minsk, Belarus.</p>
+          <p class="footer__lede" data-i18n="ft.lede">Independent data quality operator for businesses in Minsk, Belarus.</p>
         </div>
         <div class="span-2 start-7 footer__col">
-          <h3>Business</h3>
+          <h3 data-i18n="ft.c1">Business</h3>
           <ul>
-            <li><a href="index.html#organization">Guarantees</a></li>
-            <li><a href="index.html#capabilities">Capabilities</a></li>
-            <li><a href="index.html#why-us">Why DEaaS</a></li>
-            <li><a href="index.html#partners">Potential partners</a></li>
+            <li><a href="index.html#organization" data-i18n="ft.b1">About Us</a></li>
+            <li><a href="index.html#capabilities" data-i18n="nav.services">Our Services</a></li>
+            <li><a href="index.html#why-us" data-i18n="ft.b3">What Sets Us Apart</a></li>
+            <li><a href="index.html#partners" data-i18n="ft.b4">Potential Partners</a></li>
           </ul>
         </div>
         <div class="span-2 footer__col">
-          <h3>Data Engineering</h3>
+          <h3 data-i18n="ft.c2">Data Engineering</h3>
           <ul>
-            <li><a href="architecture.html">Architecture</a></li>
-            <li><a href="quality.html">Quality &amp; Lineage</a></li>
-            <li><a href="compliance.html">Compliance &amp; SLA</a></li>
-            <li><a href="index.html#audit">Order Data Audit</a></li>
+            <li><a href="architecture.html" data-i18n="nav.arch">Architecture</a></li>
+            <li><a href="quality.html" data-i18n="nav.quality">Quality &amp; Lineage</a></li>
+            <li><a href="compliance.html" data-i18n="nav.compliance">Compliance &amp; SLA</a></li>
+            <li><a href="index.html#audit" data-i18n="cta">Order Data Audit</a></li>
           </ul>
         </div>
         <div class="span-2 footer__col">
-          <h3>Location</h3>
+          <h3 data-i18n="ft.c3">Location</h3>
           <ul>
-            <li><a href="index.html#audit">Minsk, Belarus</a></li>
-            <li><a href="compliance.html">BY and EU contours</a></li>
+            <li><a href="index.html#audit" data-i18n="ft.loc">Minsk, Belarus</a></li>
+            <li><a href="compliance.html" data-i18n="ft.cont">BY and EU contours</a></li>
           </ul>
         </div>
       </div>
       <div class="footer__legal">
         <span>&copy; 2026 DEaaS</span>
         <details class="credits">
-          <summary>Photographs via Unsplash. Product names and logos are trademarks of their owners.</summary>
-          <p>Editorial photography licensed under the Unsplash License. Third-party marks belong to their respective owners.</p>
+          <summary data-i18n="ft.cred_photo">Photographs via Unsplash. Product names and logos are trademarks of their owners.</summary>
+          <p data-i18n="ft.cred_photo_p">Editorial photography licensed under the Unsplash License. Third-party marks belong to their respective owners.</p>
         </details>
       </div>
     </div>

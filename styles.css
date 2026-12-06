@@ -56,6 +56,43 @@ footer.closing {
   border-bottom: 1px solid var(--hairline);
 }
 
+@media (min-width: 1024px) {
+  .nav--centre .nav__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .nav--centre .nav__links {
+    flex: 1 1 auto;
+    justify-content: center;
+    gap: 2px;
+  }
+
+  .nav--centre .nav__link {
+    padding: 0 10px;
+    font-size: 14px;
+  }
+
+  .nav--centre .nav__link::before,
+  .nav--centre .nav__link[aria-current="page"]::after {
+    left: 10px;
+    right: 10px;
+  }
+
+  .nav--centre .nav__actions {
+    flex: 0 0 auto;
+    gap: 10px;
+  }
+
+  .nav--centre .nav__actions .btn {
+    padding-inline: 16px;
+    font-size: 14px;
+    white-space: nowrap;
+  }
+}
+
 .nav__logo {
   font-weight: 600;
   letter-spacing: -0.02em;
