@@ -1,27 +1,26 @@
 <!doctype html>
-<html lang="en" data-page="home" data-type="software" data-radius="sharp" data-buttons="tonal" data-motion>
+<html lang="en" data-page="home" data-type="service" data-radius="sharp" data-buttons="tonal" data-motion>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>DEaaS — Trusted Data for Growing Businesses</title>
-<meta name="description" content="Independent data quality operator in Minsk, Belarus. We help companies verify revenue and analytics, meet regional data storage rules, and make reliable business decisions.">
+<title>DEaaS: Data engineering and privacy law consulting for SMBs</title>
+<meta name="description" content="Independent consulting team in Minsk building reliable analytics pipelines and Belarus Law 99-Z and GDPR compliance for digital businesses of 15 to 150 people.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="DEaaS — Trusted Data for Growing Businesses">
-<meta property="og:description" content="We help companies verify business data, meet Belarus Law 99-Z and GDPR rules, and run reliable reports without building a data team from scratch.">
+<meta property="og:title" content="DEaaS: Data engineering and privacy law consulting for SMBs">
+<meta property="og:description" content="Reliable analytics infrastructure and Law 99-Z / GDPR compliance implemented in both pipelines and contracts.">
 <meta property="og:image" content="share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#ffffff">
 <!-- <link rel="canonical" href="https://deaas.example/"> -->
-<meta name="site-kind" content="software">
-<meta name="page-type" content="software">
+<meta name="site-kind" content="other">
+<meta name="page-type" content="service">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400..700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/system.css">
 <link rel="stylesheet" href="assets/ui/cards.css">
 <link rel="stylesheet" href="assets/motion/motion.css">
-<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
 <link rel="stylesheet" href="assets/layout/layout.css">
 <link rel="stylesheet" href="assets/icons/icon.css">
 <style>
@@ -40,29 +39,57 @@
 </style>
 <link rel="stylesheet" href="styles.css">
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
-<script src="assets/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/word-highlight/moment.js">
+<link rel="modulepreload" href="assets/moments/pinned-chapters/moment.js">
 </head>
 <body>
-<!-- type: software
-     deal: hero film-video, nav nav-centre, close close-word, footer footer-dark, rhythm dark-band, buttons tonal, mark arc, palette brand (#FFFFFF / #000000 / #1E4B8F), type urbanist -->
+<!-- type: service
+     deal: hero video, nav nav-mega, close close-photo, footer footer-columns, rhythm dark-band, buttons tonal, mark arc, palette brand (#FFFFFF / #000000 / #1E4B8F), type urbanist, radius sharp
+     moments: word-highlight (#intersection), pinned-chapters (#audit-overview) -->
 
-<header class="nav nav--centre">
+<header class="nav">
   <div class="wrap nav__bar">
     <a class="skip-link" href="#top" data-i18n="skip">Skip to content</a>
-    <a class="nav__logo" href="index.html" aria-current="page"><span class="mark" data-mark="arc" aria-hidden="true"></span>DEaaS</a>
+    <a class="nav__logo" href="index.html"><span class="mark" data-mark="arc" aria-hidden="true"></span>DEaaS</a>
     <nav class="nav__links" aria-label="Main">
-      <div class="nav__item"><a class="nav__link" href="#capabilities" data-i18n="nav.services">Our Services</a></div>
-      <div class="nav__item"><a class="nav__link" href="#why-us" data-i18n="nav.why">Why DEaaS</a></div>
-      <div class="nav__item"><a class="nav__link" href="architecture.html" data-i18n="nav.arch">Architecture</a></div>
-      <div class="nav__item"><a class="nav__link" href="quality.html" data-i18n="nav.quality">Quality &amp; Lineage</a></div>
-      <div class="nav__item"><a class="nav__link" href="compliance.html" data-i18n="nav.compliance">Compliance &amp; SLA</a></div>
+      <div class="nav__item">
+        <a class="nav__link" href="services.html"><span data-i18n="nav.services">Services</span> <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <div class="menu-col span-4">
+              <p class="t-label" data-i18n="nav.m_prac">Core practices</p>
+              <a href="services.html#practices" data-i18n="nav.m_de">Data Engineering &amp; Quality</a>
+              <a href="services.html#practices" data-i18n="nav.m_gov">Governance &amp; Privacy Engineering</a>
+              <a href="services.html#practices" data-i18n="nav.m_leg">Data &amp; Technology Legal Advisory</a>
+            </div>
+            <div class="menu-col span-4">
+              <p class="t-label" data-i18n="nav.m_eng">Engagements</p>
+              <a href="services.html#audit-deliverables" data-i18n="nav.m_aud">Two-Week Data &amp; Compliance Audit</a>
+              <a href="services.html#audit-deliverables" data-i18n="nav.m_imp">Implementation Sprints</a>
+              <a href="services.html#audit-deliverables" data-i18n="nav.m_ret">Business-Hours Retainers</a>
+            </div>
+            <div class="menu-col span-4">
+              <p class="t-label" data-i18n="nav.m_meth">Methodology</p>
+              <a href="approach.html#architecture" data-i18n="nav.m_arch">Pipeline &amp; PII Architecture</a>
+              <a href="approach.html#frameworks" data-i18n="nav.m_law">Belarus Law 99-Z &amp; GDPR</a>
+              <a href="about.html#boundaries" data-i18n="nav.m_bnd">Scope &amp; Boundaries</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="approach.html" data-i18n="nav.approach">Approach</a></div>
+      <div class="nav__item"><a class="nav__link" href="about.html" data-i18n="nav.about">About</a></div>
+      <div class="nav__item"><a class="nav__link" href="#audit-overview" data-i18n="nav.audit">Audit</a></div>
     </nav>
     <div class="nav__actions">
       <div class="lang-switch" role="group" aria-label="Language">
         <button class="lang-switch__btn" type="button" data-lang="en" aria-pressed="true">EN</button>
         <button class="lang-switch__btn" type="button" data-lang="ru" aria-pressed="false">RU</button>
       </div>
-      <a class="btn btn--primary nav__cta" href="#audit" data-i18n="cta">Order Data Audit</a>
+      <a class="btn btn--primary" href="#audit" data-i18n="cta">Request Data Audit</a>
     </div>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
       <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
@@ -71,7 +98,7 @@
 </header>
 
 <main id="top">
-  <!-- HERO: GMA-inspired full-bleed background video (preserved format) -->
+  <!-- SCREEN 1: HERO (Full-bleed background video preserved) -->
   <section class="hero hero--video" data-enter aria-labelledby="hero-h">
     <div class="hero__video-layer" aria-hidden="true">
       <video class="hero__bg-video" autoplay muted loop playsinline poster="assets/img/team-pillars.jpg" data-hero-video>
@@ -82,275 +109,240 @@
     <div class="wrap">
       <div class="hero-text hero__vwrap">
         <div class="hero__vbody">
-          <p class="hero__eyebrow" data-i18n="hero.eyebrow">Minsk, Belarus / Independent Data Quality Operator</p>
-          <h1 id="hero-h" data-i18n="hero.h1">Trusted Data for Growing Businesses</h1>
-          <p class="hero__lead" data-i18n="hero.lead">We help companies verify revenue and analytics, meet regional data storage rules, and make reliable business decisions fast.</p>
+          <p class="hero__eyebrow" data-i18n="hero.kicker">Minsk, Belarus / Data Engineering and Advisory Services</p>
+          <h1 id="hero-h" data-i18n="hero.h1">Data engineering and privacy law for SMBs</h1>
+          <p class="hero__lead" data-i18n="hero.lead">Independent consulting team building reliable analytics pipelines and Belarus Law 99-Z / GDPR compliance for companies of 15 to 150 people.</p>
           <div class="btn-row">
-            <a class="btn btn--primary hero__cta" href="#audit" data-i18n="cta">Order Data Audit</a>
+            <a class="btn btn--primary hero__cta" href="#audit" data-i18n="cta">Request Data Audit</a>
             <button class="hero__pause" type="button" data-hero-pause aria-pressed="false" aria-label="Pause background video" data-i18n="hero.pause">Pause video</button>
           </div>
         </div>
-        <div class="hero__kpis" aria-label="Key business commitments">
-          <div class="hero__kpi"><strong>99.5%</strong><span data-i18n="hero.k1">Guaranteed uptime</span></div>
-          <div class="hero__kpi"><strong data-i18n="hero.k2v">&lt;15 min</strong><span data-i18n="hero.k2">Error detection</span></div>
-          <div class="hero__kpi"><strong>0</strong><span data-i18n="hero.k3">Unverified reports shipped</span></div>
-          <div class="hero__kpi"><strong data-i18n="hero.k4v">BY &amp; EU</strong><span data-i18n="hero.k4">Compliant data storage</span></div>
+        <div class="hero__kpis" aria-label="Key consulting scope facts">
+          <div class="hero__kpi"><strong>15–150</strong><span data-i18n="hero.k2">Target company size</span></div>
+          <div class="hero__kpi"><strong data-i18n="hero.k3v">BY &amp; EU</strong><span data-i18n="hero.k3">Law 99-Z and GDPR scope</span></div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- SECTION 2: ABOUT US -->
-  <section class="section" id="organization" aria-labelledby="org-h">
+  <!-- SCREEN 2: WHY COMBINE DATA ENGINEERING AND LEGAL (word-highlight) -->
+  <section class="section statement" id="intersection" data-moment="word-highlight" aria-label="Why engineering and legal belong together">
+    <div class="wrap">
+      <p class="t-label" data-i18n="int.label">Why engineering and legal belong together</p>
+      <p class="mo-wh__text" data-i18n-html="int.text">Engineers build analytics pipelines without checking personal data law. Lawyers draft privacy policies without reading database schemas. Our team works on both in one sprint so your <strong>pipelines and contracts</strong> match.</p>
+      <div class="statement-foot">
+        <div class="statement-foot__item">
+          <h3 data-i18n="int.c1t">One coordinated delivery</h3>
+          <p data-i18n="int.c1p">Data engineering and personal data law run together so consent terms, retention rules, and SQL tables stay aligned.</p>
+        </div>
+        <div class="statement-foot__item">
+          <h3 data-i18n="int.c2t">Built for teams without a data department</h3>
+          <p data-i18n="int.c2p">Designed for e-commerce, retail, logistics, and SaaS companies where reporting still lives in spreadsheets or ad-hoc queries.</p>
+        </div>
+        <div class="statement-foot__item">
+          <h3 data-i18n="int.c3t">Direct team execution</h3>
+          <p data-i18n="int.c3p">Our specialists work directly on your repositories, schemas, and contracts during business hours with clear written deliverables.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCREEN 3: THREE CORE SERVICES -->
+  <section class="section" id="services" aria-labelledby="services-h">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="org-h"><span data-i18n="about.h2a">About Us.</span> <span class="muted" data-i18n="about.h2b">Continuous data quality and independent control for your business.</span></h2>
+        <h2 id="services-h" data-i18n="srv.h2">Three focused consulting practices</h2>
+        <p data-i18n="srv.sub">Scoped for growing digital businesses and delivered by our combined Data Engineering and Legal team.</p>
       </div>
-      <div class="grid">
-        <div class="span-6 about-col">
-          <div class="about-copy">
-            <p data-i18n="about.p1">DEaaS provides continuous quality control, independent verification, and compliance oversight across your business data. By partnering with us, companies reduce manual spreadsheet work, stop revenue leaks from reporting errors, and keep leadership aligned on verified numbers.</p>
-            <p data-i18n="about.p2">Disciplined operational service and contractual accountability are at the core of our approach. Acting as an independent data quality operator, our team ensures your finance, marketing, and customer records stay accurate and legally compliant every day.</p>
-          </div>
-          <div class="about-stats">
-            <article class="about-stat">
-              <strong>100%</strong>
-              <span data-i18n="about.s1">Pre-release data checks before reports reach executives</span>
-            </article>
-            <article class="about-stat">
-              <strong>24/7</strong>
-              <span data-i18n="about.s2">Operational monitoring with written monthly quality reports</span>
-            </article>
-          </div>
-        </div>
-        <div class="span-6 start-7">
-          <div class="media-frame split-photo-box">
-            <img src="assets/img/team-pillars.jpg" alt="DEaaS specialists reviewing business data quality metrics on laptops in an office" data-source="stand-in" data-subject="business team" width="1400" height="933" loading="lazy">
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SECTION 3: OUR SERVICES (Dark inverted) -->
-  <section class="section ground-inverse" id="capabilities" aria-labelledby="cap-h">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="cap-h"><span data-i18n="srv.h2a">Our Services.</span> <span class="muted" data-i18n="srv.h2b">Full-cycle data quality control tailored to your business.</span></h2>
-      </div>
-      <div class="cap-grid">
-        <article class="pipe-card pipe-card--core">
-          <div class="pipe-card__head"><span class="pipe-card__tag" data-i18n="srv.tag1">Reviews</span></div>
-          <h3 data-i18n="srv.t1">Multi-Source Review Intelligence</h3>
-          <p data-i18n="srv.p1">We collect, deduplicate, and verify business insights from customer reviews across marketplaces, maps, and social platforms.</p>
+      <div class="practice-grid">
+        <article class="practice-item">
+          <span class="practice-item__num">01</span>
+          <h3 data-i18n="srv.p1t">Data Engineering and Quality</h3>
+          <p data-i18n="srv.p1d">Reliable reporting pipelines and clean analytical tables connecting CRM, billing, and web analytics.</p>
+          <ul class="practice-item__list">
+            <li data-i18n="srv.p1a">ETL/ELT pipelines in Python, SQL, Airflow, and dbt</li>
+            <li data-i18n="srv.p1b">PostgreSQL and cloud analytical warehouse setup</li>
+            <li data-i18n="srv.p1c">Cross-source revenue reconciliation and quality checks</li>
+          </ul>
         </article>
-        <article class="pipe-card">
-          <div class="pipe-card__head"><span class="pipe-card__tag" data-i18n="srv.tag2">Analytics</span></div>
-          <h3 data-i18n="srv.t2">Cookie Tracking and Churn Analysis</h3>
-          <p data-i18n="srv.p2">We implement compliant cookie tracking to capture user actions across your site and analyze where and why customers drop off.</p>
+        <article class="practice-item">
+          <span class="practice-item__num">02</span>
+          <h3 data-i18n="srv.p2t">Governance and Privacy Engineering</h3>
+          <p data-i18n="srv.p2d">Legal privacy rules implemented directly inside your databases, schemas, and BI layers.</p>
+          <ul class="practice-item__list">
+            <li data-i18n="srv.p2a">PII inventory and data flow mapping across live systems</li>
+            <li data-i18n="srv.p2b">RBAC design and PII masking before analytical exposure</li>
+            <li data-i18n="srv.p2c">Retention and 15-day erasure workflows for Law 99-Z</li>
+          </ul>
         </article>
-        <article class="pipe-card">
-          <div class="pipe-card__head"><span class="pipe-card__tag" data-i18n="srv.tag3">Legal</span></div>
-          <h3 data-i18n="srv.t3">Data Storage and Processing Legal Advisory</h3>
-          <p data-i18n="srv.p3">We provide legal consulting on personal data storage and processing in compliance with Belarus Law 99-Z and EU GDPR requirements.</p>
+        <article class="practice-item">
+          <span class="practice-item__num">03</span>
+          <h3 data-i18n="srv.p3t">Data and Technology Legal Advisory</h3>
+          <p data-i18n="srv.p3d">Defensible contracts and personal data documentation grounded in how your systems process records.</p>
+          <ul class="practice-item__list">
+            <li data-i18n="srv.p3a">Belarus Law 99-Z registers, notices, and consent terms</li>
+            <li data-i18n="srv.p3b">Data Processing Agreements and IT/SaaS vendor reviews</li>
+            <li data-i18n="srv.p3c">Practical GDPR readiness documentation and gap analysis</li>
+          </ul>
         </article>
       </div>
-      <div class="tech-bridge" aria-label="Technical Data Engineering documentation">
-        <div class="tech-bridge__copy">
-          <span class="tech-bridge__label" data-i18n="bridge.label">For CTOs and engineering teams</span>
-          <p data-i18n="bridge.copy">Review our technical architecture, quality gates, lineage, and SLA specifications on dedicated pages.</p>
-        </div>
-        <div class="tech-bridge__links">
-          <a class="tech-bridge__link" href="architecture.html" data-i18n="bridge.l1">View pipeline architecture</a>
-          <a class="tech-bridge__link" href="quality.html" data-i18n="bridge.l2">Inspect quality controls</a>
-          <a class="tech-bridge__link" href="compliance.html" data-i18n="bridge.l3">Review compliance and SLA</a>
+      <div class="tool-strip">
+        <span class="tool-strip__label" data-i18n="srv.stack">Production stack we work in</span>
+        <div class="tool-strip__items">
+          <span class="tool-chip"><img src="assets/icons/python.svg" alt="" width="18" height="18">Python</span>
+          <span class="tool-chip"><img src="assets/icons/postgres.svg" alt="" width="18" height="18">PostgreSQL</span>
+          <span class="tool-chip"><img src="assets/icons/airflow.svg" alt="" width="18" height="18">Apache Airflow</span>
+          <span class="tool-chip"><img src="assets/icons/dbt.svg" alt="" width="18" height="18">dbt</span>
+          <span class="tool-chip"><img src="assets/icons/google-analytics.svg" alt="" width="18" height="18">Google Analytics 4</span>
+          <a class="link" href="services.html" data-i18n="srv.more">See service details</a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- SECTION 4: WHAT SETS US APART -->
-  <section class="section" id="why-us" aria-labelledby="why-h">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="why-h"><span data-i18n="apart.h2a">What Sets Us Apart.</span> <span class="muted" data-i18n="apart.h2b">Why businesses choose DEaaS over internal teams or manual checks.</span></h2>
+  <!-- SCREENS 4-5: FLAGSHIP 2-WEEK AUDIT (dark-band + pinned-chapters, 2H) -->
+  <section class="section ground-inverse" id="audit-overview" style="--h: 2" data-moment="pinned-chapters" aria-labelledby="audit-ov-h">
+    <div class="wrap mo-pc__grid">
+      <div class="mo-pc__text">
+        <h2 id="audit-ov-h" data-i18n="audov.h2">Two-week Data and Compliance Audit</h2>
+        <ol class="mo-pc__steps">
+          <li class="mo-pc__step">
+            <h3 data-i18n="audov.s1t">Days 1 to 3: Read-only system and contract review</h3>
+            <p data-i18n="audov.s1p">We inspect CRM, billing, warehouse schemas, BI exports, and existing privacy policies or vendor DPAs without interrupting live operations.</p>
+            <figure class="mo-pc__visual"><img src="assets/img/audit-session.jpg" alt="Consultants reviewing database schemas and contract checklists during discovery" width="1400" height="933" data-source="stand-in" data-subject="audit discovery"></figure>
+          </li>
+          <li class="mo-pc__step">
+            <h3 data-i18n="audov.s2t">Days 4 to 7: Parallel engineering and legal mapping</h3>
+            <p data-i18n="audov.s2p">Engineering traces reporting discrepancies and unmasked PII in BI while Legal audits Law 99-Z consent bases, retention periods, and cross-border transfers.</p>
+            <figure class="mo-pc__visual"><img src="assets/img/ops-monitoring.jpg" alt="Data engineer inspecting pipeline code and database tables on dual displays" width="1400" height="933" data-source="stand-in" data-subject="engineering review"></figure>
+          </li>
+          <li class="mo-pc__step">
+            <h3 data-i18n="audov.s3t">Days 8 to 10: Deliverables and remediation roadmap</h3>
+            <p data-i18n="audov.s3p">You receive a Data &amp; PII Flow Map, Pipeline Health Assessment, Law 99-Z / GDPR Risk Register, and a 30/60/90-day fix plan reviewed live with our team.</p>
+            <figure class="mo-pc__visual"><img src="assets/img/legal-compliance.jpg" alt="Technical and legal specialists walking through a prioritized risk register" width="1400" height="1050" data-source="stand-in" data-subject="roadmap walkthrough"></figure>
+          </li>
+        </ol>
       </div>
-      <div class="apart-grid">
-        <article class="apart-card">
-          <h3 data-i18n="apart.t1">Independent quality acceptance</h3>
-          <p data-i18n="apart.p1">Separates data verification from internal IT teams that otherwise grade their own work.</p>
-        </article>
-        <article class="apart-card">
-          <h3 data-i18n="apart.t2">Hard pre-release blocking</h3>
-          <p data-i18n="apart.p2">Stops faulty numbers before leadership or customers see them, unlike passive BI alerts.</p>
-        </article>
-        <article class="apart-card">
-          <h3 data-i18n="apart.t3">Virtual data quality team</h3>
-          <p data-i18n="apart.p3">Guarantees a personal operational approach without months spent recruiting engineers.</p>
-        </article>
-        <article class="apart-card">
-          <h3 data-i18n="apart.t4">Written contractual SLA</h3>
-          <p data-i18n="apart.p4">Commits to 99.5% uptime and under-15-minute detection, not informal internal best effort.</p>
-        </article>
-        <article class="apart-card">
-          <h3 data-i18n="apart.t5">Regional legal protection</h3>
-          <p data-i18n="apart.p5">Built for Belarus Law 99-Z and EU residency rules without extra integrator fees.</p>
-        </article>
-        <article class="apart-card">
-          <h3 data-i18n="apart.t6">Audit-first onboarding</h3>
-          <p data-i18n="apart.p6">Starts with a clear risk map of your live data instead of long discovery and build cycles.</p>
-        </article>
-      </div>
+      <div class="mo-pc__visuals frame"></div>
     </div>
   </section>
 
-  <!-- SECTION 5: POTENTIAL PARTNERS -->
-  <section class="section" id="partners" aria-labelledby="partners-h">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="partners-h"><span data-i18n="part.h2a">Potential Partners.</span> <span class="muted" data-i18n="part.h2b">Where accurate data protects customer trust and revenue.</span></h2>
-      </div>
-      <div class="grid">
-        <div class="span-6">
-          <div class="partner-tracks">
-            <article class="partner-row">
-              <div class="partner-row__brand"><span class="partner-logo-slot"><img class="ic ic-20" src="assets/icons/spotify.svg" alt="" width="20" height="20"></span><h3>Spotify</h3></div>
-              <span data-i18n="part.s1">Preventing broken recommendations and catalog errors</span>
-            </article>
-            <article class="partner-row">
-              <div class="partner-row__brand"><span class="partner-logo-slot"><img class="partner-logo-img" src="assets/icons/yandex-fav.png" alt="" width="20" height="20"></span><h3>Yandex</h3></div>
-              <span data-i18n="part.s2">Keeping delivery times, reviews, and regional data accurate</span>
-            </article>
-            <article class="partner-row">
-              <div class="partner-row__brand"><span class="partner-logo-slot"><img class="partner-logo-img" src="assets/icons/hosterby.png" alt="" width="20" height="20"></span><h3>hoster.by</h3></div>
-              <span data-i18n="part.s3">Local Belarus Law 99-Z compliant storage for customer records</span>
-            </article>
-            <article class="partner-row">
-              <div class="partner-row__brand"><span class="partner-logo-slot"><img class="ic ic-20" src="assets/icons/bookingdotcom.svg" alt="" width="20" height="20"></span><h3>Booking.com</h3></div>
-              <span data-i18n="part.s4">Matching room availability with final checkout prices</span>
-            </article>
-            <article class="partner-row">
-              <div class="partner-row__brand"><img class="partner-wordmark" src="assets/icons/uber.svg" alt="Uber" width="44" height="16"><h3 class="sr-only">Uber</h3></div>
-              <span data-i18n="part.s5">Aligning quoted ride fares with actual customer billing</span>
-            </article>
-            <article class="partner-row">
-              <div class="partner-row__brand"><span class="partner-logo-slot"><img class="partner-logo-img" src="assets/icons/wildberries.png" alt="" width="20" height="20"></span><h3>Wildberries</h3></div>
-              <span data-i18n="part.s6">Keeping product specs, search results, and buyer reviews clean</span>
-            </article>
-          </div>
-        </div>
-        <div class="span-6 start-7">
-          <div class="media-frame split-photo-box">
-            <img src="assets/img/partners-collab.jpg" alt="Partner teams mapping business workflows at a whiteboard with laptops" data-source="stand-in" data-subject="partner workshop" width="1400" height="933" loading="lazy">
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SECTION 6: CONTACT US / ORDER DATA AUDIT -->
+  <!-- SCREEN 6: CONSULTATION REQUEST & SCOPE FIT -->
   <section class="section" id="audit" aria-labelledby="audit-h">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="audit-h"><span data-i18n="aud.h2a">Contact Us.</span> <span class="muted" data-i18n="aud.h2b">Order a Data Audit and get a clear baseline of your business data.</span></h2>
-      </div>
-      <div class="grid">
-        <div class="span-6">
-          <div class="audit-steps">
-            <div class="audit-step"><span data-i18n="aud.s1n">Step 01</span><strong data-i18n="aud.s1">Source review</strong></div>
-            <div class="audit-step"><span data-i18n="aud.s2n">Step 02</span><strong data-i18n="aud.s2">Risk and loss map</strong></div>
-            <div class="audit-step"><span data-i18n="aud.s3n">Step 03</span><strong data-i18n="aud.s3">Quality baseline</strong></div>
-          </div>
-          <form class="booking-form audit-form" action="mailto:audit@deaas.example" method="post" enctype="text/plain" novalidate>
-            <div class="audit-form__row">
-              <div class="field">
-                <label for="f-name" data-i18n="aud.l1">Your name</label>
-                <input id="f-name" name="name" type="text" autocomplete="name" required>
-                <p class="field__error" id="err-name" aria-live="polite"></p>
-              </div>
-              <div class="field">
-                <label for="f-email" data-i18n="aud.l2">Work email</label>
-                <input id="f-email" name="email" type="email" autocomplete="email" required>
-                <p class="field__error" id="err-email" aria-live="polite"></p>
-              </div>
-            </div>
-            <div class="audit-form__row">
-              <div class="field">
-                <label for="f-company" data-i18n="aud.l3">Company</label>
-                <input id="f-company" name="company" type="text" autocomplete="organization" required>
-                <p class="field__error" id="err-company" aria-live="polite"></p>
-              </div>
-              <div class="field">
-                <label for="f-sources" data-i18n="aud.l4">Primary business area</label>
-                <select id="f-sources" name="sources" required>
-                  <option value="Revenue and billing accuracy" data-i18n="aud.o1">Revenue and billing accuracy</option>
-                  <option value="Marketing and product reporting" data-i18n="aud.o2">Marketing and product reporting</option>
-                  <option value="Customer reviews and catalog" data-i18n="aud.o3">Customer reviews and catalog</option>
-                  <option value="Belarus 99-Z and GDPR storage" data-i18n="aud.o4">Belarus 99-Z and GDPR storage</option>
-                </select>
-                <p class="field__error" id="err-sources" aria-live="polite"></p>
-              </div>
-            </div>
-            <div>
-              <button class="btn btn--primary" type="submit" data-i18n="cta">Order Data Audit</button>
-            </div>
-            <p class="form__status" role="status" data-form-status></p>
-            <p class="audit-form__note" data-i18n="aud.note">Our team in Minsk responds within one business day.</p>
-          </form>
+    <div class="wrap grid grid--top">
+      <div class="span-6">
+        <div class="section-head">
+          <h2 id="audit-h" data-i18n="form.h2">Request a Data and Compliance Audit</h2>
+          <p data-i18n="form.sub">Fixed-scope 10-business-day diagnostic for SMBs. Part of the audit fee can be credited toward implementation.</p>
         </div>
-        <div class="span-6 start-7">
-          <div class="media-frame split-photo-box">
-            <img src="assets/img/audit-session.jpg" alt="Two specialists reviewing business reports on laptops during an audit session" data-source="stand-in" data-subject="audit consultation" width="1400" height="933" loading="lazy">
+        <form class="form" action="mailto:audit@deaas.example" method="post" enctype="text/plain" data-endpoint="" data-sent="Your audit request is in. Our team replies within one business day." novalidate>
+          <div class="audit-form-grid">
+            <div class="field">
+              <label for="f-name" data-i18n="form.l1">Your name</label>
+              <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="f-name-err">
+              <p class="field__error" id="f-name-err" hidden data-i18n="form.e1">Write your name so we know who to address.</p>
+            </div>
+            <div class="field">
+              <label for="f-email" data-i18n="form.l2">Work email</label>
+              <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="f-email-err">
+              <p class="field__error" id="f-email-err" hidden data-i18n="form.e2">Write a work email address containing an @.</p>
+            </div>
           </div>
+          <div class="audit-form-grid">
+            <div class="field">
+              <label for="f-company" data-i18n="form.l3">Company</label>
+              <input id="f-company" name="company" type="text" autocomplete="organization" required aria-describedby="f-company-err">
+              <p class="field__error" id="f-company-err" hidden data-i18n="form.e3">Write your company name.</p>
+            </div>
+            <div class="field">
+              <label for="f-focus" data-i18n="form.l4">Primary need</label>
+              <select id="f-focus" name="focus" required aria-describedby="f-focus-err">
+                <option value="Combined Data & Compliance Audit" data-i18n="form.o1">Combined Data &amp; Compliance Audit</option>
+                <option value="Analytics pipelines & reporting quality" data-i18n="form.o2">Analytics pipelines &amp; reporting quality</option>
+                <option value="Belarus Law 99-Z & DPA compliance" data-i18n="form.o3">Belarus Law 99-Z &amp; DPA compliance</option>
+                <option value="PII masking & GDPR readiness" data-i18n="form.o4">PII masking &amp; GDPR readiness</option>
+              </select>
+              <p class="field__error" id="f-focus-err" hidden data-i18n="form.e4">Select your primary focus area.</p>
+            </div>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn--primary" type="submit" data-i18n="cta">Request Data Audit</button>
+          </div>
+          <p class="form__status" role="status" data-form-status></p>
+          <p class="t-small muted" data-i18n="form.note">Our team reviews every inquiry and replies within one business day.</p>
+        </form>
+      </div>
+      <div class="span-6 start-7">
+        <div class="fit-panel">
+          <h3 data-i18n="fit.h3">Who we work with and clear boundaries</h3>
+          <ul class="rows">
+            <li>
+              <span class="rows__name"><span data-i18n="fit.r1t">Target companies</span><small data-i18n="fit.r1d">E-commerce, retail, logistics, and early-stage SaaS without an internal data engineering team.</small></span>
+              <span class="rows__value" data-i18n="fit.r1v">15–150 staff</span>
+            </li>
+            <li>
+              <span class="rows__name"><span data-i18n="fit.r2t">Primary jurisdiction</span><small data-i18n="fit.r2d">Belarus Law No. 99-Z legal advisory and practical EU GDPR readiness documentation.</small></span>
+              <span class="rows__value" data-i18n="fit.r2v">BY &amp; EU</span>
+            </li>
+            <li>
+              <span class="rows__name"><span data-i18n="fit.r3t">Delivery model</span><small data-i18n="fit.r3d">Fixed-scope audits, 3 to 6 week sprints, and business-hours advisory retainers. No 24/7 on-call SLA.</small></span>
+              <span class="rows__value" data-i18n="fit.r3v">Business hours</span>
+            </li>
+            <li>
+              <span class="rows__name"><span data-i18n="fit.r4t">Legal scope limit</span><small data-i18n="fit.r4d">No regulatory certifications or compliance guarantees. Formal EU bar representation via local partners.</small></span>
+              <span class="rows__value" data-i18n="fit.r4v">Advisory</span>
+            </li>
+          </ul>
         </div>
       </div>
     </div>
   </section>
 </main>
 
-<!-- FOOTER (dealt: close-word + footer-dark, exact starter.html structure) -->
-<footer class="footer closing footer--dark ground-inverse" id="contact" aria-labelledby="close-h">
+<!-- SCREEN 7: CLOSE & FOOTER (close-photo + footer-columns) -->
+<footer class="footer closing" id="contact" aria-labelledby="close-h">
   <div class="wrap">
-    <div class="closing__cta close--word">
+    <div class="closing__cta close--photo">
       <div class="section-head--split">
         <div>
-          <h2 id="close-h" data-i18n="ft.h2">Verify every number before leadership sees it.</h2>
-          <p class="t-lead" data-i18n="ft.lead">Independent data quality operations based in Minsk, Belarus.</p>
+          <h2 id="close-h" data-i18n="ft.h2">Map your data and legal risks in two weeks</h2>
+          <p class="t-lead" data-i18n="ft.lead">Independent consulting team based in Minsk, Belarus. Pilot audit slots open for SMB teams.</p>
         </div>
-        <a class="btn btn--primary" href="#audit"><span data-i18n="cta">Order Data Audit</span><svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+        <a class="btn btn--primary" href="#audit"><span data-i18n="cta">Request Data Audit</span><svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
       </div>
-      <p class="close__word" aria-hidden="true">DEaaS</p>
+      <div class="close__media">
+        <img src="assets/img/partners-collab.jpg" alt="Consulting team reviewing a data flow map and compliance plan at a table" loading="lazy" data-source="stand-in" data-subject="client workshop">
+      </div>
     </div>
 
     <div class="closing__links">
       <div class="grid">
         <div class="span-4 stack-4">
           <a class="nav__logo" href="index.html"><span class="mark" data-mark="arc" aria-hidden="true"></span>DEaaS</a>
-          <p class="footer__lede" data-i18n="ft.lede">Independent data quality operator for businesses in Minsk, Belarus.</p>
+          <p class="footer__lede" data-i18n="ft.lede">Data Engineering &amp; Advisory Services in Minsk, Belarus.</p>
         </div>
         <div class="span-2 start-7 footer__col">
-          <h3 data-i18n="ft.c1">Business</h3>
+          <h3 data-i18n="ft.c1">Practice</h3>
           <ul>
-            <li><a href="#organization" data-i18n="ft.b1">About Us</a></li>
-            <li><a href="#capabilities" data-i18n="nav.services">Our Services</a></li>
-            <li><a href="#why-us" data-i18n="ft.b3">What Sets Us Apart</a></li>
-            <li><a href="#partners" data-i18n="ft.b4">Potential Partners</a></li>
+            <li><a href="services.html" data-i18n="nav.services">Services</a></li>
+            <li><a href="services.html#audit-deliverables" data-i18n="ft.l_aud">2-Week Audit</a></li>
+            <li><a href="approach.html" data-i18n="nav.approach">Approach</a></li>
           </ul>
         </div>
         <div class="span-2 footer__col">
-          <h3 data-i18n="ft.c2">Data Engineering</h3>
+          <h3 data-i18n="ft.c2">Expertise</h3>
           <ul>
-            <li><a href="architecture.html" data-i18n="nav.arch">Architecture</a></li>
-            <li><a href="quality.html" data-i18n="nav.quality">Quality &amp; Lineage</a></li>
-            <li><a href="compliance.html" data-i18n="nav.compliance">Compliance &amp; SLA</a></li>
-            <li><a href="#audit" data-i18n="cta">Order Data Audit</a></li>
+            <li><a href="approach.html#architecture" data-i18n="ft.l_eng">Pipeline &amp; PII</a></li>
+            <li><a href="approach.html#frameworks" data-i18n="ft.l_law">Law 99-Z &amp; GDPR</a></li>
+            <li><a href="about.html#boundaries" data-i18n="ft.l_bnd">Boundaries</a></li>
           </ul>
         </div>
         <div class="span-2 footer__col">
-          <h3 data-i18n="ft.c3">Location</h3>
+          <h3 data-i18n="ft.c3">Firm</h3>
           <ul>
-            <li><a href="#audit" data-i18n="ft.loc">Minsk, Belarus</a></li>
-            <li><a href="compliance.html" data-i18n="ft.cont">BY and EU contours</a></li>
+            <li><a href="about.html" data-i18n="nav.about">About</a></li>
+            <li><a href="about.html#contact-form" data-i18n="ft.l_con">Contact</a></li>
+            <li data-i18n="ft.loc">Minsk, Belarus</li>
           </ul>
         </div>
       </div>
@@ -358,7 +350,7 @@
         <span>&copy; 2026 DEaaS</span>
         <details class="credits">
           <summary data-i18n="ft.cred">Photographs via Unsplash. Product names and logos are trademarks of their owners.</summary>
-          <p data-i18n="ft.cred_p">Editorial photography licensed under the Unsplash License. Background video from Mixkit. Third-party marks belong to their respective owners.</p>
+          <p data-i18n="ft.cred_p">Editorial stand-in photography licensed under the Unsplash License. Background video from Mixkit. Tool marks belong to their respective owners.</p>
         </details>
       </div>
     </div>

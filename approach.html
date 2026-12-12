@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en" data-page="approach" data-type="service" data-radius="sharp" data-buttons="tonal" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DEaaS Approach: Pipeline architecture and Law 99-Z compliance</title>
+<meta name="description" content="How our team combines Python, PostgreSQL, Airflow, and dbt data pipelines with Belarus Law 99-Z and GDPR privacy controls in one sprint.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="DEaaS Approach: Pipeline architecture and Law 99-Z compliance">
+<meta property="og:description" content="Technical data engineering and personal data law implemented together for SMBs.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#ffffff">
+<!-- <link rel="canonical" href="https://deaas.example/approach.html"> -->
+<meta name="site-kind" content="other">
+<meta name="page-type" content="service">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400..700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<link rel="stylesheet" href="assets/diagrams/diagram.css">
+<style>
+:root {
+  --p-bg: #ffffff; --p-surface: #eeeeee; --p-ink: #000000; --p-muted: #555555;
+  --p-accent: #1e4b8f; --p-accent-ink: #ffffff; --p-action: #1e4b8f; --p-action-ink: #ffffff;
+  --p-inv-bg: #000000; --p-inv-surface: #010101; --p-inv-ink: #ffffff; --p-inv-muted: #868686;
+  --p-inv-accent: #ffffff; --p-inv-accent-ink: #000000; --p-inv-action: #ffffff; --p-inv-action-ink: #000000;
+  --font-display: "Urbanist", system-ui, sans-serif;
+  --font-text: "Urbanist", system-ui, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 500;
+  --display-tracking: -0.03em;
+  --display-tracking-xl: -0.04em;
+}
+</style>
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+</head>
+<body>
+<!-- type: service
+     deal: hero split, nav nav-mega, close close-photo, footer footer-columns, rhythm dark-band, buttons tonal, mark arc, palette brand (#FFFFFF / #000000 / #1E4B8F), type urbanist, radius sharp -->
+
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top" data-i18n="skip">Skip to content</a>
+    <a class="nav__logo" href="index.html"><span class="mark" data-mark="arc" aria-hidden="true"></span>DEaaS</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item">
+        <a class="nav__link" href="services.html"><span data-i18n="nav.services">Services</span> <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <div class="menu-col span-4">
+              <p class="t-label" data-i18n="nav.m_prac">Core practices</p>
+              <a href="services.html#practices" data-i18n="nav.m_de">Data Engineering &amp; Quality</a>
+              <a href="services.html#practices" data-i18n="nav.m_gov">Governance &amp; Privacy Engineering</a>
+              <a href="services.html#practices" data-i18n="nav.m_leg">Data &amp; Technology Legal Advisory</a>
+            </div>
+            <div class="menu-col span-4">
+              <p class="t-label" data-i18n="nav.m_eng">Engagements</p>
+              <a href="services.html#audit-deliverables" data-i18n="nav.m_aud">Two-Week Data &amp; Compliance Audit</a>
+              <a href="services.html#audit-deliverables" data-i18n="nav.m_imp">Implementation Sprints</a>
+              <a href="services.html#audit-deliverables" data-i18n="nav.m_ret">Business-Hours Retainers</a>
+            </div>
+            <div class="menu-col span-4">
+              <p class="t-label" data-i18n="nav.m_meth">Methodology</p>
+              <a href="approach.html#architecture" data-i18n="nav.m_arch">Pipeline &amp; PII Architecture</a>
+              <a href="approach.html#frameworks" data-i18n="nav.m_law">Belarus Law 99-Z &amp; GDPR</a>
+              <a href="about.html#boundaries" data-i18n="nav.m_bnd">Scope &amp; Boundaries</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="approach.html" aria-current="page" data-i18n="nav.approach">Approach</a></div>
+      <div class="nav__item"><a class="nav__link" href="about.html" data-i18n="nav.about">About</a></div>
+      <div class="nav__item"><a class="nav__link" href="services.html#audit-deliverables" data-i18n="nav.audit">Audit</a></div>
+    </nav>
+    <div class="nav__actions">
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button class="lang-switch__btn" type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button class="lang-switch__btn" type="button" data-lang="ru" aria-pressed="false">RU</button>
+      </div>
+      <a class="btn btn--primary" href="index.html#audit" data-i18n="cta">Request Data Audit</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero hero--split" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text grid hero__grid">
+      <div class="hero__text span-5">
+        <p class="hero__kicker" data-i18n="ap.kicker">Approach and Expertise</p>
+        <h1 id="hero-h" data-i18n="ap.h1">How engineering and legal work together</h1>
+        <p class="hero__lead" data-i18n="ap.lead">Our team inspects real databases, ETL scripts, and BI exports alongside your contracts so technical controls and legal notices stay aligned.</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="index.html#audit" data-i18n="cta">Request Data Audit</a>
+          <a class="btn btn--secondary" href="#architecture" data-i18n="ap.sec">See architecture</a>
+        </div>
+      </div>
+      <div class="hero__media span-6 start-7">
+        <img src="assets/img/ops-monitoring.jpg" alt="Engineer inspecting SQL transformations and pipeline checks on monitors" style="--ly-pos: 50% 45%" fetchpriority="high" data-source="stand-in" data-subject="engineering review">
+        <div class="ly-float">
+          <div class="ly-float__row"><span data-i18n="ap.fl1">Open stack</span><span data-i18n="ap.fl2">Zero lock-in</span></div>
+          <div class="ly-float__title" data-i18n="ap.fl3">Python, SQL, PostgreSQL, Airflow, and dbt</div>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <!-- STILL ARCHITECTURE DIAGRAM + TECHNICAL PATTERNS -->
+  <section class="section" id="architecture" aria-labelledby="arch-h">
+    <div class="wrap grid grid--top">
+      <div class="span-5">
+        <div class="section-head">
+          <h2 id="arch-h" data-i18n="ap.a_h2">Clean pipelines with PII masked before BI</h2>
+          <p data-i18n="ap.a_sub">Most SMB leaks happen when raw CRM and billing tables are connected straight to dashboards. We separate raw ingestion from masked reporting marts.</p>
+        </div>
+        <ul class="rows">
+          <li>
+            <span class="rows__name"><span data-i18n="ap.a1t">Source ingestion</span><small data-i18n="ap.a1d">Scheduled Python and Airflow extracts from CRM, billing, and GA4.</small></span>
+            <span class="rows__value">01</span>
+          </li>
+          <li>
+            <span class="rows__name"><span data-i18n="ap.a2t">Quality &amp; PII layer</span><small data-i18n="ap.a2d">dbt tests verify row counts and mask personal identifiers before analytics.</small></span>
+            <span class="rows__value">02</span>
+          </li>
+          <li>
+            <span class="rows__name"><span data-i18n="ap.a3t">Reporting &amp; register</span><small data-i18n="ap.a3d">BI reads clean tables; Law 99-Z register reflects real fields and retention.</small></span>
+            <span class="rows__value">03</span>
+          </li>
+        </ul>
+      </div>
+      <div class="span-6 start-7">
+        <div class="diagram-frame">
+          <div class="dg" data-still data-diagram='{"layout":"fanin","still":true,"alt":"CRM, Billing, Google Analytics, and Postgres flow into a masked Warehouse and then into BI and Compliance Register.","sources":[{"label":"Postgres","icon":"postgres","sub":"App & billing"},{"label":"HubSpot","icon":"hubspot","sub":"CRM records"},{"label":"GA4","icon":"google-analytics","sub":"Web events"},{"label":"Python","icon":"python","sub":"API extracts"}],"target":{"label":"Masked DWH","icon":"ui:database"},"then":{"label":"BI & 99-Z","icon":"ui:chart-column","meta":"Verified"}}'></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TECHNICAL VS LEGAL METHODOLOGY (dark-band) -->
+  <section class="section ground-inverse" id="frameworks" aria-labelledby="fw-h">
+    <div class="wrap grid grid--top">
+      <div class="span-6">
+        <div class="section-head">
+          <h2 id="fw-h" data-i18n="ap.t_h2">Technical quality controls</h2>
+          <p data-i18n="ap.t_sub">Practical engineering checks built on open-source tools your team owns completely.</p>
+        </div>
+        <ul class="rows">
+          <li>
+            <span class="rows__name"><span data-i18n="ap.t1t">Cross-source reconciliation</span><small data-i18n="ap.t1d">Automated daily checks comparing billing invoices against CRM closed deals.</small></span>
+            <span class="rows__value">dbt / SQL</span>
+          </li>
+          <li>
+            <span class="rows__name"><span data-i18n="ap.t2t">Schema &amp; freshness tests</span><small data-i18n="ap.t2d">Early alerts when upstream APIs change columns or stop delivering rows.</small></span>
+            <span class="rows__value">Airflow</span>
+          </li>
+          <li>
+            <span class="rows__name"><span data-i18n="ap.t3t">RBAC &amp; PII minimization</span><small data-i18n="ap.t3d">Role separation and hashing so analysts never query raw emails or phone numbers.</small></span>
+            <span class="rows__value">PostgreSQL</span>
+          </li>
+        </ul>
+      </div>
+      <div class="span-6 start-7">
+        <div class="section-head">
+          <h2 data-i18n="ap.l_h2">Legal and governance methodology</h2>
+          <p data-i18n="ap.l_sub">Grounded in Belarus Law No. 99-Z enforcement standards and practical EU GDPR readiness.</p>
+        </div>
+        <ul class="rows">
+          <li>
+            <span class="rows__name"><span data-i18n="ap.l1t">Belarus Law No. 99-Z</span><small data-i18n="ap.l1d">Granular prior consent notices, operator registers, and 15-day erasure procedures.</small></span>
+            <span class="rows__value">NCPD</span>
+          </li>
+          <li>
+            <span class="rows__name"><span data-i18n="ap.l2t">Vendor &amp; DPA governance</span><small data-i18n="ap.l2d">Data Processing Agreements with cloud hosts, CRM vendors, and analytics sub-processors.</small></span>
+            <span class="rows__value">DPA</span>
+          </li>
+          <li>
+            <span class="rows__name"><span data-i18n="ap.l3t">EU GDPR readiness</span><small data-i18n="ap.l3d">Practical RoPA mapping and documentation alignment (formal EU counsel via partner if needed).</small></span>
+            <span class="rows__value">GDPR</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--photo">
+      <div class="section-head--split">
+        <div>
+          <h2 id="close-h" data-i18n="ft.h2">Map your data and legal risks in two weeks</h2>
+          <p class="t-lead" data-i18n="ft.lead">Independent consulting team based in Minsk, Belarus. Pilot audit slots open for SMB teams.</p>
+        </div>
+        <a class="btn btn--primary" href="index.html#audit"><span data-i18n="cta">Request Data Audit</span><svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      </div>
+      <div class="close__media">
+        <img src="assets/img/legal-compliance.jpg" alt="Technical and legal consultants reviewing governance documentation" loading="lazy" data-source="stand-in" data-subject="compliance review">
+      </div>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="index.html"><span class="mark" data-mark="arc" aria-hidden="true"></span>DEaaS</a>
+          <p class="footer__lede" data-i18n="ft.lede">Data Engineering &amp; Advisory Services in Minsk, Belarus.</p>
+        </div>
+        <div class="span-2 start-7 footer__col">
+          <h3 data-i18n="ft.c1">Practice</h3>
+          <ul>
+            <li><a href="services.html" data-i18n="nav.services">Services</a></li>
+            <li><a href="services.html#audit-deliverables" data-i18n="ft.l_aud">2-Week Audit</a></li>
+            <li><a href="approach.html" data-i18n="nav.approach">Approach</a></li>
+          </ul>
+        </div>
+        <div class="span-2 footer__col">
+          <h3 data-i18n="ft.c2">Expertise</h3>
+          <ul>
+            <li><a href="approach.html#architecture" data-i18n="ft.l_eng">Pipeline &amp; PII</a></li>
+            <li><a href="approach.html#frameworks" data-i18n="ft.l_law">Law 99-Z &amp; GDPR</a></li>
+            <li><a href="about.html#boundaries" data-i18n="ft.l_bnd">Boundaries</a></li>
+          </ul>
+        </div>
+        <div class="span-2 footer__col">
+          <h3 data-i18n="ft.c3">Firm</h3>
+          <ul>
+            <li><a href="about.html" data-i18n="nav.about">About</a></li>
+            <li><a href="about.html#contact-form" data-i18n="ft.l_con">Contact</a></li>
+            <li data-i18n="ft.loc">Minsk, Belarus</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 DEaaS</span>
+        <details class="credits">
+          <summary data-i18n="ft.cred">Photographs via Unsplash. Product names and logos are trademarks of their owners.</summary>
+          <p data-i18n="ft.cred_p">Editorial stand-in photography licensed under the Unsplash License. Tool marks belong to their respective owners.</p>
+        </details>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+<script type="module" src="assets/diagrams/mount.js"></script>
+<script src="app.js" defer></script>
+</body>
+</html>
