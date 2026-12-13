@@ -133,9 +133,13 @@ footer.closing .closing__links {
   overflow: hidden;
   background: #040e24;
   color: var(--brand-white);
+  height: 100svh;
   min-height: 100svh;
+  padding-top: 72px;
+  padding-bottom: 0;
   display: flex;
   align-items: center;
+  justify-content: center;
 }
 
 .hero__canvas-layer {
@@ -169,23 +173,24 @@ footer.closing .closing__links {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding-top: 72px;
+  margin-block: auto;
   padding-inline: 24px;
 }
 
 .hero__gma-col {
   width: 100%;
-  max-width: 600px;
+  max-width: 680px;
+  margin-inline: auto;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  text-align: left;
+  align-items: center;
+  text-align: center;
   gap: 24px;
 }
 
 .hero--worldmap h1 {
   margin: 0;
-  font-size: clamp(38px, 4.4vw, 60px);
+  font-size: clamp(36px, 4.4vw, 60px);
   font-weight: 700;
   line-height: 1.12;
   letter-spacing: -0.03em;
@@ -205,6 +210,7 @@ footer.closing .closing__links {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: center;
   gap: 24px;
   margin-top: 8px;
 }
@@ -738,7 +744,7 @@ footer.closing .closing__links {
 @media (max-width: 639px) {
   .hero__gma-actions {
     flex-direction: column;
-    align-items: flex-start;
+    align-items: center;
     gap: 16px;
   }
   .hero__proof {
@@ -746,6 +752,7 @@ footer.closing .closing__links {
     border-left: 0;
     padding-top: 12px;
     border-top: 1px solid rgba(255, 255, 255, 0.22);
+    justify-content: center;
   }
   .nav__logo-sub {
     display: none;
