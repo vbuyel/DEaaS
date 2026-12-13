@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>DAS Consulting: Data Engineering. Privacy by Design.</title>
-<meta name="description" content="DAS Consulting (Data & Advisory Services) helps growing businesses build reliable data infrastructure while meeting international data governance and privacy requirements.">
+<meta name="description" content="We build reliable data infrastructure and help growing businesses meet data privacy requirements.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="DAS Consulting: Data Engineering. Privacy by Design.">
-<meta property="og:description" content="Reliable data infrastructure, governance, and international privacy compliance for growing businesses.">
+<meta property="og:description" content="Data Engineering and Legal Expertise in one integrated team.">
 <meta property="og:image" content="share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -46,8 +46,7 @@
 <link rel="modulepreload" href="assets/moments/pinned-chapters/moment.js">
 </head>
 <body>
-<!-- type: service
-     structure: 1 Hero -> 2 Problem -> 3 Services -> 4 How it works -> 5 Why DAS Consulting -> 6 CTA -->
+<!-- 5-block structure: 01 Hero (+ Who We Work With strip) -> 02 What We Solve -> 03 Why DAS Consulting -> 04 How It Works -> 05 Final CTA -->
 
 <header class="nav">
   <div class="wrap nav__bar">
@@ -97,7 +96,7 @@
 </header>
 
 <main id="top">
-  <!-- 1. HERO (GMA-inspired centered layout over interactive cursor-animated world map) -->
+  <!-- 01. HERO (+ single-line Who We Work With partner strip) -->
   <section class="hero hero--worldmap" data-enter aria-labelledby="hero-h">
     <div class="hero__canvas-layer" aria-hidden="true">
       <canvas class="hero__world-canvas" data-world-canvas></canvas>
@@ -106,227 +105,90 @@
     <div class="wrap">
       <div class="hero-text hero__gma-col">
         <h1 id="hero-h" data-i18n-html="hero.h1">Data Engineering.<br>Privacy by Design.</h1>
-        <p class="hero__lead" data-i18n="hero.lead">We help growing businesses build reliable data infrastructure while meeting data governance and privacy requirements.</p>
+        <p class="hero__lead" data-i18n="hero.lead">We build reliable data infrastructure and help growing businesses meet data privacy requirements.</p>
         <div class="hero__gma-actions">
-          <a class="btn btn--primary hero__cta" href="#audit" data-i18n="cta">Book a Consultation</a>
-          <div class="hero__proof" aria-label="Team and project track record">
-            <div class="hero__proof-item"><strong>+10</strong><span data-i18n="hero.k_exp">experts</span></div>
-            <div class="hero__proof-item"><strong>+20</strong><span data-i18n="hero.k_prj">projects</span></div>
-          </div>
+          <a class="btn btn--primary hero__cta" href="#audit" data-i18n="hero.cta">Book a Data Audit</a>
+        </div>
+      </div>
+      <div class="hero__segments" aria-label="Who we work with">
+        <span class="hero__segments-label" data-i18n="seg.label">Who we work with</span>
+        <div class="hero__segments-list">
+          <span data-i18n="seg.s1">SaaS &amp; Technology</span>
+          <span data-i18n="seg.s2">E-commerce &amp; Retail</span>
+          <span data-i18n="seg.s3">Growing SMEs</span>
+          <span data-i18n="seg.s4">Digital &amp; IT Agencies</span>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 2. PROBLEM -->
+  <!-- 02. WHAT WE SOLVE -->
   <section class="section" id="problem" aria-labelledby="problem-h">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="problem-h" data-i18n="prob.h2">Three data risks that slow growing businesses</h2>
+        <h2 id="problem-h" data-i18n="prob.h2">Your data is growing. Is your infrastructure ready?</h2>
       </div>
       <div class="practice-grid">
         <article class="practice-item">
           <span class="practice-item__num">01</span>
-          <h3 data-i18n="prob.p1t">Conflicting numbers</h3>
-          <p data-i18n="prob.p1d">CRM, billing, and BI dashboards show different revenue because pipelines are manual or untested.</p>
+          <h3 data-i18n="prob.p1t">Fragmented data and unreliable pipelines</h3>
+          <p data-i18n="prob.p1d">Disjointed sources and manual exports produce conflicting revenue and product numbers.</p>
         </article>
         <article class="practice-item">
           <span class="practice-item__num">02</span>
-          <h3 data-i18n="prob.p2t">Unmasked personal data</h3>
-          <p data-i18n="prob.p2d">Raw customer emails and phone numbers leak straight into analytics exports and shared reports.</p>
+          <h3 data-i18n="prob.p2t">No clear data ownership or governance</h3>
+          <p data-i18n="prob.p2d">Uncontrolled access and unmasked personal records spread across BI tables and spreadsheets.</p>
         </article>
         <article class="practice-item">
           <span class="practice-item__num">03</span>
-          <h3 data-i18n="prob.p3t">Paper-only compliance</h3>
-          <p data-i18n="prob.p3d">Privacy policies and vendor DPAs do not match what your databases actually store and transfer.</p>
+          <h3 data-i18n="prob.p3t">GDPR risks in collection, storage, and processing</h3>
+          <p data-i18n="prob.p3d">Privacy policies and vendor DPAs fall out of sync with what databases store and transfer.</p>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- 3. SERVICES -->
-  <section class="section" id="services" aria-labelledby="services-h">
+  <!-- 03. WHY DAS CONSULTING (word-highlight) -->
+  <section class="section statement" id="intersection" data-moment="word-highlight" aria-label="Why DAS Consulting">
     <div class="wrap">
-      <div class="section-head">
-        <h2 id="services-h" data-i18n="srv.h2">Three focused products</h2>
-      </div>
-      <div class="practice-grid">
-        <article class="practice-item">
-          <span class="practice-item__num">01</span>
-          <h3 data-i18n="srv.p1t">Data Engineering &amp; Quality</h3>
-          <p data-i18n="srv.p1d">Automated ETL pipelines, PostgreSQL warehouses, and reconciled revenue reporting.</p>
-        </article>
-        <article class="practice-item">
-          <span class="practice-item__num">02</span>
-          <h3 data-i18n="srv.p2t">Governance &amp; Privacy Engineering</h3>
-          <p data-i18n="srv.p2d">PII mapping, RBAC, masking before BI, and retention workflows built into your schemas.</p>
-        </article>
-        <article class="practice-item">
-          <span class="practice-item__num">03</span>
-          <h3 data-i18n="srv.p3t">Data &amp; Tech Legal Advisory</h3>
-          <p data-i18n="srv.p3d">Privacy compliance packages, vendor DPAs, IT contracts, and practical GDPR readiness.</p>
-        </article>
-      </div>
-      <div class="tool-strip">
-        <span class="tool-strip__label" data-i18n="srv.stack">Production stack</span>
-        <div class="tool-strip__items">
-          <span class="tool-chip"><img src="assets/icons/python.svg" alt="" width="18" height="18">Python</span>
-          <span class="tool-chip"><img src="assets/icons/postgres.svg" alt="" width="18" height="18">PostgreSQL</span>
-          <span class="tool-chip"><img src="assets/icons/airflow.svg" alt="" width="18" height="18">Apache Airflow</span>
-          <span class="tool-chip"><img src="assets/icons/dbt.svg" alt="" width="18" height="18">dbt</span>
-          <span class="tool-chip"><img src="assets/icons/google-analytics.svg" alt="" width="18" height="18">Google Analytics 4</span>
-          <a class="link" href="services.html" data-i18n="srv.more">See full scope</a>
+      <p class="t-label" data-i18n="int.label">Engineering + Legal Expertise. One Team.</p>
+      <p class="mo-wh__text" data-i18n-html="int.text">Compliance considered during engineering, not afterwards. One integrated team aligns your <strong>architecture and privacy</strong> from day one.</p>
+      <div class="statement-foot">
+        <div class="statement-foot__item">
+          <h3 data-i18n="int.c1t">Data Engineering</h3>
+          <p data-i18n="int.c1p">Architecture, reliable ETL/ELT pipelines, and automated data quality.</p>
+        </div>
+        <div class="statement-foot__item">
+          <h3 data-i18n="int.c2t">Legal Expertise</h3>
+          <p data-i18n="int.c2p">Practical privacy requirements, vendor DPAs, and GDPR compliance.</p>
+        </div>
+        <div class="statement-foot__item">
+          <h3 data-i18n="int.c3t">One Integrated Approach</h3>
+          <p data-i18n="int.c3p">Compliance built directly into schemas and pipelines, not left in PDFs.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 3B. EXPERT REVIEWS & GRAPHICAL RESULTS (Template placeholders) -->
-  <section class="section" id="experts" aria-labelledby="experts-h">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="experts-h" data-i18n="exp.h2">Expert reviews and project results</h2>
-      </div>
-
-      <!-- Uniform template review cards (no text, slots only) -->
-      <div class="expert-grid" aria-label="Expert review templates">
-        <article class="skeleton-card" aria-hidden="true">
-          <div class="skeleton-card__head">
-            <span class="sk-avatar"></span>
-            <div class="sk-meta">
-              <span class="sk-line sk-w-60"></span>
-              <span class="sk-line sk-line--sm sk-w-40"></span>
-            </div>
-          </div>
-          <div class="skeleton-card__body">
-            <span class="sk-line sk-w-100"></span>
-            <span class="sk-line sk-w-90"></span>
-            <span class="sk-line sk-w-70"></span>
-          </div>
-          <div class="skeleton-card__foot">
-            <span class="sk-pill"></span>
-          </div>
-        </article>
-        <article class="skeleton-card" aria-hidden="true">
-          <div class="skeleton-card__head">
-            <span class="sk-avatar"></span>
-            <div class="sk-meta">
-              <span class="sk-line sk-w-60"></span>
-              <span class="sk-line sk-line--sm sk-w-40"></span>
-            </div>
-          </div>
-          <div class="skeleton-card__body">
-            <span class="sk-line sk-w-100"></span>
-            <span class="sk-line sk-w-90"></span>
-            <span class="sk-line sk-w-70"></span>
-          </div>
-          <div class="skeleton-card__foot">
-            <span class="sk-pill"></span>
-          </div>
-        </article>
-        <article class="skeleton-card" aria-hidden="true">
-          <div class="skeleton-card__head">
-            <span class="sk-avatar"></span>
-            <div class="sk-meta">
-              <span class="sk-line sk-w-60"></span>
-              <span class="sk-line sk-line--sm sk-w-40"></span>
-            </div>
-          </div>
-          <div class="skeleton-card__body">
-            <span class="sk-line sk-w-100"></span>
-            <span class="sk-line sk-w-90"></span>
-            <span class="sk-line sk-w-70"></span>
-          </div>
-          <div class="skeleton-card__foot">
-            <span class="sk-pill"></span>
-          </div>
-        </article>
-      </div>
-
-      <!-- Graphical Before / After result templates with measurable metrics -->
-      <div class="results-grid" aria-label="Before and after project result templates">
-        <article class="result-card">
-          <div class="result-card__head">
-            <h3 data-i18n="exp.g1">Reporting discrepancies</h3>
-            <span class="result-unit" data-i18n="exp.u1">hrs/wk / % delta</span>
-          </div>
-          <div class="ba-bars" aria-hidden="true">
-            <div class="ba-row">
-              <span class="ba-label" data-i18n="exp.before">Before</span>
-              <div class="ba-track"><div class="ba-fill ba-fill--before" style="width: 84%"></div></div>
-              <span class="sk-val"></span>
-            </div>
-            <div class="ba-row">
-              <span class="ba-label ba-label--after" data-i18n="exp.after">After</span>
-              <div class="ba-track"><div class="ba-fill ba-fill--after" style="width: 14%"></div></div>
-              <span class="sk-val sk-val--after"></span>
-            </div>
-          </div>
-          <p class="result-card__note" data-i18n="exp.n1">Revenue mismatch between CRM and billing plus manual reconciliation time.</p>
-        </article>
-
-        <article class="result-card">
-          <div class="result-card__head">
-            <h3 data-i18n="exp.g2">Exposed PII fields in BI</h3>
-            <span class="result-unit" data-i18n="exp.u2">raw fields</span>
-          </div>
-          <div class="ba-bars" aria-hidden="true">
-            <div class="ba-row">
-              <span class="ba-label" data-i18n="exp.before">Before</span>
-              <div class="ba-track"><div class="ba-fill ba-fill--before" style="width: 76%"></div></div>
-              <span class="sk-val"></span>
-            </div>
-            <div class="ba-row">
-              <span class="ba-label ba-label--after" data-i18n="exp.after">After</span>
-              <div class="ba-track"><div class="ba-fill ba-fill--after" style="width: 8%"></div></div>
-              <span class="sk-val sk-val--after"></span>
-            </div>
-          </div>
-          <p class="result-card__note" data-i18n="exp.n2">Unmasked emails, phone numbers, and IDs reachable from analytical tables.</p>
-        </article>
-
-        <article class="result-card">
-          <div class="result-card__head">
-            <h3 data-i18n="exp.g3">Open privacy &amp; DPA gaps</h3>
-            <span class="result-unit" data-i18n="exp.u3">gaps / SLA days</span>
-          </div>
-          <div class="ba-bars" aria-hidden="true">
-            <div class="ba-row">
-              <span class="ba-label" data-i18n="exp.before">Before</span>
-              <div class="ba-track"><div class="ba-fill ba-fill--before" style="width: 88%"></div></div>
-              <span class="sk-val"></span>
-            </div>
-            <div class="ba-row">
-              <span class="ba-label ba-label--after" data-i18n="exp.after">After</span>
-              <div class="ba-track"><div class="ba-fill ba-fill--after" style="width: 12%"></div></div>
-              <span class="sk-val sk-val--after"></span>
-            </div>
-          </div>
-          <p class="result-card__note" data-i18n="exp.n3">Missing vendor DPAs, consent gaps, and time to complete data erasure requests.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- 4. HOW IT WORKS (pinned-chapters, dark-band) -->
+  <!-- 04. HOW IT WORKS (pinned-chapters, dark-band) -->
   <section class="section ground-inverse" id="how-it-works" style="--h: 2" data-moment="pinned-chapters" aria-labelledby="audit-ov-h">
     <div class="wrap mo-pc__grid">
       <div class="mo-pc__text">
-        <h2 id="audit-ov-h" data-i18n="audov.h2">How we work in two weeks</h2>
+        <h2 id="audit-ov-h" data-i18n="audov.h2">From Audit to Implementation.</h2>
         <ol class="mo-pc__steps">
           <li class="mo-pc__step">
-            <h3 data-i18n="audov.s1t">Step 1: Read-only audit (Days 1–3)</h3>
-            <p data-i18n="audov.s1p">We review your CRM, billing, warehouse schemas, and existing privacy contracts without touching live traffic.</p>
+            <h3 data-i18n="audov.s1t">01 Audit</h3>
+            <p data-i18n="audov.s1p">Identify technical bottlenecks, data quality issues, and privacy compliance gaps in read-only mode.</p>
             <figure class="mo-pc__visual"><img src="assets/img/audit-session.jpg" alt="Consultants reviewing database schemas and contract checklists" width="1400" height="933" data-source="stand-in" data-subject="audit discovery"></figure>
           </li>
           <li class="mo-pc__step">
-            <h3 data-i18n="audov.s2t">Step 2: Risk and PII mapping (Days 4–7)</h3>
-            <p data-i18n="audov.s2p">We pinpoint reporting mismatches, unmasked personal data in BI, and GDPR or privacy compliance gaps.</p>
+            <h3 data-i18n="audov.s2t">02 Roadmap</h3>
+            <p data-i18n="audov.s2p">Receive a PII Flow Map, Risk Register, and prioritized, actionable recommendations.</p>
             <figure class="mo-pc__visual"><img src="assets/img/ops-monitoring.jpg" alt="Data engineer inspecting pipeline code and database tables" width="1400" height="933" data-source="stand-in" data-subject="engineering review"></figure>
           </li>
           <li class="mo-pc__step">
-            <h3 data-i18n="audov.s3t">Step 3: Roadmap and sprint (Days 8–10)</h3>
-            <p data-i18n="audov.s3p">You get a PII Flow Map, Risk Register, and prioritized fix plan ready for your team or our implementation sprint.</p>
+            <h3 data-i18n="audov.s3t">03 Implementation</h3>
+            <p data-i18n="audov.s3p">Build and improve your data infrastructure with PII masking, RBAC, and aligned legal documentation.</p>
             <figure class="mo-pc__visual"><img src="assets/img/legal-compliance.jpg" alt="Technical and legal specialists reviewing a prioritized risk register" width="1400" height="1050" data-source="stand-in" data-subject="roadmap walkthrough"></figure>
           </li>
         </ol>
@@ -335,35 +197,13 @@
     </div>
   </section>
 
-  <!-- 5. WHY DAS CONSULTING (word-highlight) -->
-  <section class="section statement" id="intersection" data-moment="word-highlight" aria-label="Why DAS Consulting">
-    <div class="wrap">
-      <p class="t-label" data-i18n="int.label">Why DAS Consulting</p>
-      <p class="mo-wh__text" data-i18n-html="int.text">Engineers build pipelines without reading the law. Lawyers write policies without seeing the database. DAS Consulting aligns your <strong>code and contracts</strong> in one sprint.</p>
-      <div class="statement-foot">
-        <div class="statement-foot__item">
-          <h3 data-i18n="int.c1t">Engineering + Legal</h3>
-          <p data-i18n="int.c1p">One team aligns SQL schemas, masking, and GDPR / privacy contracts.</p>
-        </div>
-        <div class="statement-foot__item">
-          <h3 data-i18n="int.c2t">Built for SMBs</h3>
-          <p data-i18n="int.c2p">For 15–150 person companies without an internal data department.</p>
-        </div>
-        <div class="statement-foot__item">
-          <h3 data-i18n="int.c3t">Clear boundaries</h3>
-          <p data-i18n="int.c3p">Fixed-scope sprints in business hours. No 24/7 SLA theater.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 6. CTA / CONSULTATION FORM -->
+  <!-- 05. FINAL CTA -->
   <section class="section" id="audit" aria-labelledby="audit-h">
     <div class="wrap grid grid--top">
       <div class="span-6">
         <div class="section-head">
-          <h2 id="audit-h" data-i18n="form.h2">Book a Consultation</h2>
-          <p data-i18n="form.sub">Start with a 30-minute call or a fixed-scope 2-week Data &amp; Compliance Audit.</p>
+          <h2 id="audit-h" data-i18n="form.h2">Let's Make Your Data Work Better.</h2>
+          <p data-i18n="form.sub">Start with a focused assessment of your data infrastructure and privacy risks.</p>
         </div>
         <form class="form" action="mailto:audit@dasconsulting.example" method="post" enctype="text/plain" data-endpoint="" data-sent="Your consultation request is in. Our team replies within one business day." novalidate>
           <div class="audit-form-grid">
@@ -387,10 +227,10 @@
             <div class="field">
               <label for="f-focus" data-i18n="form.l4">Primary need</label>
               <select id="f-focus" name="focus" required aria-describedby="f-focus-err">
-                <option value="Data & Compliance Audit" data-i18n="form.o1">2-Week Data &amp; Compliance Audit</option>
-                <option value="Analytics pipelines & reporting" data-i18n="form.o2">Analytics pipelines &amp; reporting</option>
+                <option value="Data & Compliance Audit" data-i18n="form.o1">Data &amp; Compliance Audit</option>
+                <option value="Analytics pipelines & architecture" data-i18n="form.o2">Analytics pipelines &amp; architecture</option>
                 <option value="Privacy compliance & DPAs" data-i18n="form.o3">Privacy compliance &amp; DPAs</option>
-                <option value="PII masking & GDPR readiness" data-i18n="form.o4">PII masking &amp; GDPR readiness</option>
+                <option value="Agency technical partnership" data-i18n="form.o4">Agency technical partnership</option>
               </select>
               <p class="field__error" id="f-focus-err" hidden data-i18n="form.e4">Select your primary need.</p>
             </div>
@@ -404,43 +244,33 @@
       </div>
       <div class="span-6 start-7">
         <div class="fit-panel">
-          <h3 data-i18n="fit.h3">What to expect</h3>
+          <h3 data-i18n="seg.h3">Who We Work With</h3>
+          <p class="t-small muted" style="margin: 0 0 var(--s-4)" data-i18n="seg.sub">We partner with growing businesses and digital teams that need reliable data infrastructure and privacy expertise.</p>
           <ul class="rows">
             <li>
-              <span class="rows__name"><span data-i18n="fit.r1t">2-Week Audit</span><small data-i18n="fit.r1d">PII Flow Map, pipeline review, risk register, and fix plan.</small></span>
-              <span class="rows__value" data-i18n="sp.m1v">$1,500–$3,000</span>
+              <span class="rows__name"><span data-i18n="seg.s1">SaaS &amp; Technology</span><small data-i18n="seg.d1">Product companies handling user and subscription data.</small></span>
             </li>
             <li>
-              <span class="rows__name"><span data-i18n="fit.r2t">Implementation Sprint</span><small data-i18n="fit.r2d">ETL/warehouse build, PII masking, RBAC, and privacy docs.</small></span>
-              <span class="rows__value" data-i18n="sp.m2v">$3,000–$8,000</span>
+              <span class="rows__name"><span data-i18n="seg.s2">E-commerce &amp; Retail</span><small data-i18n="seg.d2">Businesses managing customer databases and transaction flows.</small></span>
             </li>
             <li>
-              <span class="rows__name"><span data-i18n="fit.r3t">Coverage &amp; hours</span><small data-i18n="fit.r3d">International privacy advisory and GDPR readiness. Business hours.</small></span>
-              <span class="rows__value" data-i18n="fit.r2v">International</span>
+              <span class="rows__name"><span data-i18n="seg.s3">Growing SMEs</span><small data-i18n="seg.d3">Teams needing clean analytics without an internal data department.</small></span>
+            </li>
+            <li>
+              <span class="rows__name"><span data-i18n="seg.s4">Digital &amp; IT Agencies</span><small data-i18n="seg.d4">White-label data engineering and privacy partners for client projects.</small></span>
             </li>
           </ul>
+          <p class="t-small" style="margin-top: var(--s-4); font-weight: 500;" data-i18n="seg.cta">Looking for a technical partner? Let's talk.</p>
         </div>
       </div>
     </div>
   </section>
 </main>
 
-<footer class="footer closing" id="contact" aria-labelledby="close-h">
+<!-- Compact directory footer (no duplicate CTA banner) -->
+<footer class="footer closing footer--compact" id="contact">
   <div class="wrap">
-    <div class="closing__cta close--photo">
-      <div class="section-head--split">
-        <div>
-          <h2 id="close-h" data-i18n="ft.h2">Get a clear map of your data and legal risks</h2>
-          <p class="t-lead" data-i18n="ft.lead">Independent international consulting team.</p>
-        </div>
-        <a class="btn btn--primary" href="#audit"><span data-i18n="cta">Book a Consultation</span><svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
-      </div>
-      <div class="close__media">
-        <img src="assets/img/partners-collab.jpg" alt="Consulting team reviewing a data flow map and compliance plan" loading="lazy" data-source="stand-in" data-subject="client workshop">
-      </div>
-    </div>
-
-    <div class="closing__links">
+    <div class="closing__links" style="margin-top: 0;">
       <div class="grid">
         <div class="span-4 stack-4">
           <a class="nav__logo" href="index.html"><span class="mark" data-mark="arc" aria-hidden="true"></span><span class="nav__logo-stack"><span>DAS Consulting</span><span class="nav__logo-sub">Data &amp; Advisory Services</span></span></a>

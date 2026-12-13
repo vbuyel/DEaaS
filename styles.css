@@ -174,17 +174,18 @@ main > section.hero.hero--worldmap > .wrap {
   height: 100%;
   margin-inline: auto;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: center;
+  justify-content: space-between;
   padding-top: 72px;
-  padding-bottom: 0;
+  padding-bottom: 24px;
   padding-inline: 24px;
 }
 
 main > section.hero.hero--worldmap > .wrap > .hero__gma-col {
   width: 100%;
   max-width: 600px;
-  height: 100%;
+  flex: 1 1 auto;
   margin-inline: auto;
   display: flex;
   flex-direction: column;
@@ -192,6 +193,42 @@ main > section.hero.hero--worldmap > .wrap > .hero__gma-col {
   align-items: flex-start;
   text-align: left;
   gap: 24px;
+}
+
+.hero__segments {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.hero__segments-label {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.58);
+  white-space: nowrap;
+}
+
+.hero__segments-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 28px;
+  font-size: 14px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+footer.closing.footer--compact {
+  padding-top: 44px;
+  padding-bottom: 36px;
+  border-top: 1px solid var(--hairline);
 }
 
 .hero--worldmap h1 {
@@ -747,16 +784,15 @@ main > section.hero.hero--worldmap > .wrap > .hero__gma-col {
 }
 
 @media (max-width: 639px) {
-  .hero__gma-actions {
+  .hero__segments {
     flex-direction: column;
     align-items: flex-start;
-    gap: 16px;
+    gap: 10px;
   }
-  .hero__proof {
-    padding-left: 0;
-    border-left: 0;
-    padding-top: 12px;
-    border-top: 1px solid rgba(255, 255, 255, 0.22);
+  .hero__segments-list {
+    justify-content: flex-start;
+    gap: 10px 18px;
+    font-size: 13px;
   }
   .nav__logo-sub {
     display: none;
