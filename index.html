@@ -187,6 +187,139 @@
     </div>
   </section>
 
+  <!-- 3B. EXPERT REVIEWS & GRAPHICAL RESULTS (Template placeholders) -->
+  <section class="section" id="experts" aria-labelledby="experts-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="experts-h" data-i18n="exp.h2">Expert reviews and project results</h2>
+      </div>
+
+      <!-- Uniform template review cards (no text, slots only) -->
+      <div class="expert-grid" aria-label="Expert review templates">
+        <article class="skeleton-card" aria-hidden="true">
+          <div class="skeleton-card__head">
+            <span class="sk-avatar"></span>
+            <div class="sk-meta">
+              <span class="sk-line sk-w-60"></span>
+              <span class="sk-line sk-line--sm sk-w-40"></span>
+            </div>
+          </div>
+          <div class="skeleton-card__body">
+            <span class="sk-line sk-w-100"></span>
+            <span class="sk-line sk-w-90"></span>
+            <span class="sk-line sk-w-70"></span>
+          </div>
+          <div class="skeleton-card__foot">
+            <span class="sk-pill"></span>
+          </div>
+        </article>
+        <article class="skeleton-card" aria-hidden="true">
+          <div class="skeleton-card__head">
+            <span class="sk-avatar"></span>
+            <div class="sk-meta">
+              <span class="sk-line sk-w-60"></span>
+              <span class="sk-line sk-line--sm sk-w-40"></span>
+            </div>
+          </div>
+          <div class="skeleton-card__body">
+            <span class="sk-line sk-w-100"></span>
+            <span class="sk-line sk-w-90"></span>
+            <span class="sk-line sk-w-70"></span>
+          </div>
+          <div class="skeleton-card__foot">
+            <span class="sk-pill"></span>
+          </div>
+        </article>
+        <article class="skeleton-card" aria-hidden="true">
+          <div class="skeleton-card__head">
+            <span class="sk-avatar"></span>
+            <div class="sk-meta">
+              <span class="sk-line sk-w-60"></span>
+              <span class="sk-line sk-line--sm sk-w-40"></span>
+            </div>
+          </div>
+          <div class="skeleton-card__body">
+            <span class="sk-line sk-w-100"></span>
+            <span class="sk-line sk-w-90"></span>
+            <span class="sk-line sk-w-70"></span>
+          </div>
+          <div class="skeleton-card__foot">
+            <span class="sk-pill"></span>
+          </div>
+        </article>
+      </div>
+
+      <!-- Graphical result templates (clean SVG charts, no invented numbers) -->
+      <div class="results-grid" aria-label="Graphical project result templates">
+        <article class="result-card">
+          <div class="result-card__head">
+            <h3 data-i18n="exp.g1">Data quality</h3>
+            <span class="sk-badge" aria-hidden="true"></span>
+          </div>
+          <div class="result-chart" aria-hidden="true">
+            <svg viewBox="0 0 280 110" width="280" height="110" fill="none">
+              <line x1="0" y1="24" x2="280" y2="24" stroke="rgba(0,0,0,0.08)" stroke-width="1"/>
+              <line x1="0" y1="62" x2="280" y2="62" stroke="rgba(0,0,0,0.08)" stroke-width="1"/>
+              <line x1="0" y1="100" x2="280" y2="100" stroke="rgba(0,0,0,0.22)" stroke-width="1"/>
+              <rect x="14" y="68" width="34" height="32" rx="2" fill="rgba(0,0,0,0.12)"/>
+              <rect x="68" y="54" width="34" height="46" rx="2" fill="rgba(0,0,0,0.18)"/>
+              <rect x="122" y="42" width="34" height="58" rx="2" fill="rgba(30,75,143,0.45)"/>
+              <rect x="176" y="28" width="34" height="72" rx="2" fill="rgba(30,75,143,0.75)"/>
+              <rect x="230" y="14" width="34" height="86" rx="2" fill="#1e4b8f"/>
+            </svg>
+          </div>
+          <div class="result-card__foot" aria-hidden="true">
+            <span class="sk-line sk-line--sm sk-w-70"></span>
+          </div>
+        </article>
+
+        <article class="result-card">
+          <div class="result-card__head">
+            <h3 data-i18n="exp.g2">PII protection</h3>
+            <span class="sk-badge" aria-hidden="true"></span>
+          </div>
+          <div class="result-chart" aria-hidden="true">
+            <svg viewBox="0 0 280 110" width="280" height="110" fill="none">
+              <rect x="0" y="14" width="280" height="16" rx="2" fill="rgba(0,0,0,0.08)"/>
+              <rect x="0" y="14" width="248" height="16" rx="2" fill="#1e4b8f"/>
+              <rect x="0" y="47" width="280" height="16" rx="2" fill="rgba(0,0,0,0.08)"/>
+              <rect x="0" y="47" width="212" height="16" rx="2" fill="rgba(30,75,143,0.72)"/>
+              <rect x="0" y="80" width="280" height="16" rx="2" fill="rgba(0,0,0,0.08)"/>
+              <rect x="0" y="80" width="264" height="16" rx="2" fill="#000000"/>
+            </svg>
+          </div>
+          <div class="result-card__foot" aria-hidden="true">
+            <span class="sk-line sk-line--sm sk-w-60"></span>
+          </div>
+        </article>
+
+        <article class="result-card">
+          <div class="result-card__head">
+            <h3 data-i18n="exp.g3">Compliance progress</h3>
+            <span class="sk-badge" aria-hidden="true"></span>
+          </div>
+          <div class="result-chart" aria-hidden="true">
+            <svg viewBox="0 0 280 110" width="280" height="110" fill="none">
+              <line x1="0" y1="24" x2="280" y2="24" stroke="rgba(0,0,0,0.08)" stroke-width="1"/>
+              <line x1="0" y1="62" x2="280" y2="62" stroke="rgba(0,0,0,0.08)" stroke-width="1"/>
+              <line x1="0" y1="100" x2="280" y2="100" stroke="rgba(0,0,0,0.22)" stroke-width="1"/>
+              <path d="M12 88 L76 74 L140 52 L204 34 L268 18 L268 100 L12 100 Z" fill="rgba(30,75,143,0.10)"/>
+              <path d="M12 88 L76 74 L140 52 L204 34 L268 18" stroke="#1e4b8f" stroke-width="2.5" stroke-linecap="square" stroke-linejoin="miter"/>
+              <circle cx="12" cy="88" r="3.5" fill="#000000"/>
+              <circle cx="76" cy="74" r="3.5" fill="#000000"/>
+              <circle cx="140" cy="52" r="3.5" fill="#1e4b8f"/>
+              <circle cx="204" cy="34" r="3.5" fill="#1e4b8f"/>
+              <circle cx="268" cy="18" r="4" fill="#1e4b8f"/>
+            </svg>
+          </div>
+          <div class="result-card__foot" aria-hidden="true">
+            <span class="sk-line sk-line--sm sk-w-70"></span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <!-- 4. HOW IT WORKS (pinned-chapters, dark-band) -->
   <section class="section ground-inverse" id="how-it-works" style="--h: 2" data-moment="pinned-chapters" aria-labelledby="audit-ov-h">
     <div class="wrap mo-pc__grid">

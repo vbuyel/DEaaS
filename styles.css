@@ -396,6 +396,131 @@ footer.closing .closing__links {
   object-fit: contain;
 }
 
+/* Expert reviews & graphical results template cards */
+.expert-grid,
+.results-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  align-items: stretch;
+}
+
+.results-grid {
+  margin-top: var(--s-6);
+}
+
+.skeleton-card,
+.result-card {
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-md);
+  background: var(--brand-white);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.skeleton-card__head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.sk-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.08);
+  border: 1px dashed rgba(0, 0, 0, 0.2);
+  flex: 0 0 44px;
+}
+
+.sk-meta {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.skeleton-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 64px;
+}
+
+.skeleton-card__foot {
+  padding-top: 14px;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  display: flex;
+  align-items: center;
+}
+
+.sk-line {
+  display: block;
+  height: 11px;
+  border-radius: 2px;
+  background: rgba(0, 0, 0, 0.09);
+}
+
+.sk-line--sm {
+  height: 8px;
+  background: rgba(0, 0, 0, 0.06);
+}
+
+.sk-pill {
+  display: block;
+  width: 88px;
+  height: 20px;
+  border-radius: 2px;
+  background: rgba(30, 75, 143, 0.12);
+}
+
+.sk-badge {
+  display: block;
+  width: 52px;
+  height: 20px;
+  border-radius: 2px;
+  background: rgba(30, 75, 143, 0.12);
+}
+
+.sk-w-100 { width: 100%; }
+.sk-w-90 { width: 90%; }
+.sk-w-70 { width: 70%; }
+.sk-w-60 { width: 60%; }
+.sk-w-40 { width: 40%; }
+
+.result-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.result-card__head h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 18px;
+  line-height: 1.2;
+}
+
+.result-chart {
+  width: 100%;
+}
+
+.result-chart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.result-card__foot {
+  padding-top: 12px;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+}
+
 /* Statement / word-highlight tuning */
 .section.statement .wrap {
   display: flex;
@@ -538,7 +663,9 @@ footer.closing .closing__links {
 
 /* Tablet and mobile adjustments */
 @media (max-width: 1023px) {
-  .practice-grid {
+  .practice-grid,
+  .expert-grid,
+  .results-grid {
     grid-template-columns: 1fr;
     gap: var(--s-4);
   }
