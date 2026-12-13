@@ -128,15 +128,14 @@ footer.closing .closing__links {
 /* ==========================================================================
    HERO (GMA-inspired centered layout over interactive blue world network map)
    ========================================================================== */
-.hero--worldmap {
+.hero.hero--worldmap {
   position: relative;
   overflow: hidden;
   background: #040e24;
   color: var(--brand-white);
-  height: 100svh;
   min-height: 100svh;
-  padding-top: 72px;
-  padding-bottom: 0;
+  height: 100svh;
+  padding: 0;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -167,30 +166,34 @@ footer.closing .closing__links {
   );
 }
 
-.hero--worldmap .wrap {
+.hero.hero--worldmap .wrap {
   position: relative;
   z-index: 1;
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-block: auto;
+  padding-top: 72px;
+  padding-bottom: 0;
   padding-inline: 24px;
 }
 
 .hero__gma-col {
   width: 100%;
-  max-width: 680px;
+  max-width: 600px;
   margin-inline: auto;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  text-align: center;
+  align-items: flex-start;
+  text-align: left;
   gap: 24px;
 }
 
 .hero--worldmap h1 {
   margin: 0;
-  font-size: clamp(36px, 4.4vw, 60px);
+  font-size: clamp(38px, 4.4vw, 60px);
   font-weight: 700;
   line-height: 1.12;
   letter-spacing: -0.03em;
@@ -210,7 +213,6 @@ footer.closing .closing__links {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: center;
   gap: 24px;
   margin-top: 8px;
 }
@@ -744,7 +746,7 @@ footer.closing .closing__links {
 @media (max-width: 639px) {
   .hero__gma-actions {
     flex-direction: column;
-    align-items: center;
+    align-items: flex-start;
     gap: 16px;
   }
   .hero__proof {
@@ -752,7 +754,6 @@ footer.closing .closing__links {
     border-left: 0;
     padding-top: 12px;
     border-top: 1px solid rgba(255, 255, 255, 0.22);
-    justify-content: center;
   }
   .nav__logo-sub {
     display: none;
