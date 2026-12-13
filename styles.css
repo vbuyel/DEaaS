@@ -13,6 +13,14 @@
   --mono: var(--font-mono, "DM Mono", ui-monospace, monospace);
 }
 
+/* Cyrillic-native geometric grotesk matching Urbanist when switched to RU */
+html[lang="ru"] {
+  --font-display: "Onest", system-ui, sans-serif;
+  --font-text: "Onest", system-ui, sans-serif;
+  --display-tracking: -0.02em;
+  --display-tracking-xl: -0.03em;
+}
+
 /* Compact, balanced section rhythm without oversized 100svh empty gaps */
 main > section.section:not([data-moment="pinned-chapters"]) {
   height: auto;

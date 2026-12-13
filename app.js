@@ -140,20 +140,27 @@
     'sp.d_sub': 'Каждый аудит завершается письменными документами и 60-минутной встречей с нашей командой.',
     'sp.d1t': 'Карта потоков данных и ПДн',
     'sp.d1d': 'Инвентаризация источников, таблиц хранилища, выгрузок BI и движения персональных данных.',
+    'sp.d1v': 'Карта',
     'sp.d2t': 'Оценка пайплайнов и качества данных',
     'sp.d2d': 'Причины расхождений в отчетах, уязвимые скрипты и открытые ПДн в аналитике.',
+    'sp.d2v': 'Аудит',
     'sp.d3t': 'Правовой разбор и реестр рисков',
     'sp.d3d': 'Приоритизированные риски по Закону 99-З, готовности к GDPR и договорам с подрядчиками.',
+    'sp.d3v': 'Право',
     'sp.d4t': 'План исправлений на 30 / 60 / 90 дней',
     'sp.d4d': 'Конкретный список технических и правовых шагов для вашей команды или совместного спринта.',
+    'sp.d4v': 'План',
     'sp.m_h2': 'Форматы работы и ориентиры цен',
     'sp.m_sub': 'Ориентировочные диапазоны для SMB в Беларуси и регионе. Итоговый объем фиксируется письменно до старта.',
     'sp.m1t': 'Двухнедельный аудит данных и права',
     'sp.m1d': '10 рабочих дней, анализ в режиме чтения, 4 артефакта. Доступны пилотные слоты.',
+    'sp.m1v': '$1 500–$3 000',
     'sp.m2t': 'Спринт внедрения',
     'sp.m2d': '3–6 недель: построение ETL/DWH, маскирование ПДн, RBAC и пакет документов по 99-З.',
+    'sp.m2v': '$3 000–$8 000',
     'sp.m3t': 'Регулярное сопровождение',
     'sp.m3d': 'Ежемесячный контроль пайплайнов, подключение новых источников и проверка DPA в рабочие часы.',
+    'sp.m3v': '$800–$1 800/мес',
     'sp.m_note': 'Результаты аудита носят консультационный характер, помогают выстроить процессы и не являются официальной сертификацией.',
 
     'ap.kicker': 'Подход и экспертиза',
@@ -183,6 +190,7 @@
     'ap.l_sub': 'Опираемся на практику применения Закона РБ № 99-З и практическую подготовку к GDPR.',
     'ap.l1t': 'Закон РБ № 99-З',
     'ap.l1d': 'Детализированные согласия, реестры оператора и процедуры удаления данных в срок до 15 дней.',
+    'ap.l1v': 'НЦЗПД',
     'ap.l2t': 'Управление подрядчиками и DPA',
     'ap.l2d': 'Соглашения об обработке данных с облачными провайдерами, CRM и сервисами аналитики.',
     'ap.l3t': 'Готовность к GDPR',
@@ -219,19 +227,53 @@
     'ab.cf_sub': 'Опишите вашу текущую отчетность или сроки по Закону 99-З / GDPR. Команда ответит в течение одного рабочего дня.'
   };
 
+  const RU_TITLES = {
+    home: 'DEaaS: Инженерия данных и право ПДн для бизнеса',
+    services: 'Услуги DEaaS: Инженерия данных, приватность и аудит за 2 недели',
+    approach: 'Подход DEaaS: Архитектура пайплайнов и Закон РБ 99-З',
+    about: 'О DEaaS: Независимая команда по данным и праву в Минске'
+  };
+
   const enCache = new Map();
   const enHtmlCache = new Map();
+  let enTitle = '';
+  let enFormSent = '';
   let currentLang = 'en';
 
+  function cleanMomentHtml(el) {
+    const clone = el.cloneNode(true);
+    clone.querySelectorAll('.mo-w, .mo-w-i').forEach((span) => {
+      span.replaceWith(document.createTextNode(span.textContent));
+    });
+    return clone.innerHTML;
+  }
+
   function captureEnglish() {
+    enTitle = document.title;
+    const form = document.querySelector('form[data-sent]');
+    if (form) enFormSent = form.getAttribute('data-sent') || '';
     document.querySelectorAll('[data-i18n]').forEach((el) => {
       const k = el.getAttribute('data-i18n');
       if (!enCache.has(k)) enCache.set(k, el.textContent);
     });
     document.querySelectorAll('[data-i18n-html]').forEach((el) => {
       const k = el.getAttribute('data-i18n-html');
-      if (!enHtmlCache.has(k)) enHtmlCache.set(k, el.innerHTML);
+      if (!enHtmlCache.has(k)) enHtmlCache.set(k, cleanMomentHtml(el));
     });
+  }
+
+  function remountWordHighlight(el) {
+    const host = el.closest('[data-moment="word-highlight"]');
+    if (!host) return;
+    if (host.__moment && typeof host.__moment.destroy === 'function') {
+      host.__moment.destroy();
+    }
+    delete host.__moment;
+    delete host.__momentP;
+    delete host.dataset.momentMounted;
+    import('./assets/moments/moments.js')
+      .then((m) => m.mount(host))
+      .catch(() => {});
   }
 
   function updatePauseLabel(btn, video) {
@@ -249,15 +291,39 @@
     currentLang = lang === 'ru' ? 'ru' : 'en';
     const isRu = currentLang === 'ru';
     document.documentElement.lang = currentLang;
+    const pageKey = document.documentElement.getAttribute('data-page');
+    if (isRu && pageKey && RU_TITLES[pageKey]) {
+      document.title = RU_TITLES[pageKey];
+    } else if (!isRu && enTitle) {
+      document.title = enTitle;
+    }
+    document.querySelectorAll('form[data-sent]').forEach((form) => {
+      form.setAttribute(
+        'data-sent',
+        isRu
+          ? 'Заявка на аудит отправлена. Наша команда ответит в течение одного рабочего дня.'
+          : enFormSent
+      );
+    });
     document.querySelectorAll('[data-i18n]').forEach((el) => {
       const k = el.getAttribute('data-i18n');
       const val = isRu ? RU[k] : enCache.get(k);
-      if (typeof val === 'string') el.textContent = val;
+      if (typeof val === 'string') {
+        const inner = el.querySelector('.mo-pc__p-in');
+        if (inner) {
+          inner.textContent = val;
+        } else {
+          el.textContent = val;
+        }
+      }
     });
     document.querySelectorAll('[data-i18n-html]').forEach((el) => {
       const k = el.getAttribute('data-i18n-html');
       const val = isRu ? RU[k] : enHtmlCache.get(k);
-      if (typeof val === 'string') el.innerHTML = val;
+      if (typeof val === 'string') {
+        el.innerHTML = val;
+        remountWordHighlight(el);
+      }
     });
     document.querySelectorAll('.lang-switch__btn').forEach((btn) => {
       btn.setAttribute('aria-pressed', btn.dataset.lang === currentLang ? 'true' : 'false');
