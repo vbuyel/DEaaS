@@ -248,9 +248,8 @@ footer.closing .closing__links {
 }
 
 .hero__kpis {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 24px;
   padding-top: 20px;
   border-top: 1px solid rgba(255, 255, 255, 0.22);
@@ -260,10 +259,6 @@ footer.closing .closing__links {
   display: flex;
   flex-direction: column;
   gap: 2px;
-}
-
-.hero__kpi:last-child {
-  text-align: right;
 }
 
 .hero__kpi strong {
@@ -685,6 +680,10 @@ footer.closing .closing__links {
   .lang-switch__btn {
     min-width: 40px;
     min-height: 40px;
+  }
+  .hero__kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
   }
 }
 
