@@ -128,7 +128,7 @@ footer.closing .closing__links {
 /* ==========================================================================
    HERO (GMA-inspired centered layout over interactive blue world network map)
    ========================================================================== */
-.hero.hero--worldmap {
+main > section.hero.hero--worldmap {
   position: relative;
   overflow: hidden;
   background: #040e24;
@@ -166,11 +166,12 @@ footer.closing .closing__links {
   );
 }
 
-.hero.hero--worldmap .wrap {
+main > section.hero.hero--worldmap > .wrap {
   position: relative;
   z-index: 1;
   width: 100%;
   max-width: 1280px;
+  height: 100%;
   margin-inline: auto;
   display: flex;
   align-items: center;
@@ -180,10 +181,11 @@ footer.closing .closing__links {
   padding-inline: 24px;
 }
 
-.hero__gma-col {
+main > section.hero.hero--worldmap > .wrap > .hero__gma-col {
   width: 100%;
   max-width: 600px;
-  margin-inline: auto;
+  margin: auto;
+  align-self: center;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
