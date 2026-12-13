@@ -226,9 +226,40 @@ main > section.hero.hero--worldmap > .wrap > .hero__gma-col {
 }
 
 footer.closing.footer--compact {
-  padding-top: 44px;
-  padding-bottom: 36px;
+  padding-top: 28px;
+  padding-bottom: 24px;
   border-top: 1px solid var(--hairline);
+}
+
+footer.closing .closing__links {
+  gap: 20px;
+}
+
+footer.closing .closing__links .grid {
+  row-gap: 16px;
+}
+
+footer.closing .footer__col h3 {
+  margin: 0 0 8px;
+  font-size: 13px;
+}
+
+footer.closing .footer__col ul {
+  gap: 6px;
+}
+
+footer.closing .footer__col li,
+footer.closing .footer__col a,
+footer.closing .footer__lede {
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+footer.closing .footer__legal {
+  margin-top: 20px;
+  padding-top: 14px;
+  gap: 12px;
+  font-size: 13px;
 }
 
 .hero--worldmap h1 {
@@ -783,7 +814,25 @@ footer.closing.footer--compact {
   }
 }
 
+@media (max-width: 767px) {
+  .nav__actions .btn--primary {
+    display: none;
+  }
+}
+
 @media (max-width: 639px) {
+  footer.closing,
+  footer.closing.footer--compact {
+    padding-top: 24px;
+    padding-bottom: 20px;
+  }
+  footer.closing .closing__links .grid {
+    row-gap: 14px;
+  }
+  footer.closing .footer__legal {
+    margin-top: 16px;
+    padding-top: 12px;
+  }
   .hero__segments {
     flex-direction: column;
     align-items: flex-start;
