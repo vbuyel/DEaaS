@@ -166,11 +166,11 @@ footer.closing .closing__links {
 .hero--worldmap .wrap {
   position: relative;
   z-index: 1;
-  width: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
   padding-top: 72px;
+  padding-inline: 24px;
 }
 
 .hero__gma-col {

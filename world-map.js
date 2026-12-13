@@ -118,7 +118,7 @@
   let height = 900;
   let dpr = Math.min(window.devicePixelRatio || 1, 2);
 
-  const pointer = { x: -9999, y: -9999, tx: 0, ty: 0, sx: 0, sy: 0, active: false };
+  const pointer = { x: -9999, y: -9999, active: false };
 
   function resize() {
     const rect = canvas.parentElement.getBoundingClientRect();
@@ -137,37 +137,33 @@
     const rect = canvas.getBoundingClientRect();
     pointer.x = e.clientX - rect.left;
     pointer.y = e.clientY - rect.top;
-    pointer.tx = ((pointer.x / width) - 0.5) * 2;
-    pointer.ty = ((pointer.y / height) - 0.5) * 2;
     pointer.active = true;
   });
 
   heroSection.addEventListener('pointerleave', () => {
     pointer.active = false;
-    pointer.tx = 0;
-    pointer.ty = 0;
   });
 
   window.addEventListener('resize', resize);
   resize();
 
+  // Static aspect-preserving cover projection (16:9 world map, never squished or shifted)
   function toScreen(nx, ny) {
-    const padX = width * 0.04;
-    const padY = height * 0.08;
-    const parX = pointer.sx * 14;
-    const parY = pointer.sy * 10;
-    return [
-      padX + nx * (width - padX * 2) - parX,
-      padY + ny * (height - padY * 2) - parY
-    ];
+    const mapAspect = 16 / 9;
+    let mapW = width;
+    let mapH = width / mapAspect;
+    if (mapH < height) {
+      mapH = height;
+      mapW = height * mapAspect;
+    }
+    const offX = (width - mapW) * 0.5;
+    const offY = (height - mapH) * 0.5;
+    return [offX + nx * mapW, offY + ny * mapH];
   }
 
   let rafId = 0;
   function render(now) {
     const t = now * 0.001;
-    // Smoothly interpolate parallax
-    pointer.sx += (pointer.tx - pointer.sx) * 0.06;
-    pointer.sy += (pointer.ty - pointer.sy) * 0.06;
 
     // Deep midnight navy ocean gradient
     const bgGrad = ctx.createRadialGradient(width * 0.5, height * 0.45, width * 0.05, width * 0.5, height * 0.5, width * 0.78);
@@ -203,22 +199,17 @@
       ctx.stroke();
     });
 
-    // Compute screen positions + subtle cursor repulsion/attraction
+    // Compute static screen positions + cursor illumination (map stays completely still)
     const coords = new Array(nodes.length);
     const radius = Math.min(width, height) * 0.22;
     for (let i = 0; i < nodes.length; i++) {
       const n = nodes[i];
-      let [sx, sy] = toScreen(n.bx, n.by);
+      const [sx, sy] = toScreen(n.bx, n.by);
       let glow = 0;
       if (pointer.active && !reduced) {
-        const dx = sx - pointer.x;
-        const dy = sy - pointer.y;
-        const dist = Math.hypot(dx, dy);
-        if (dist < radius && dist > 1) {
-          const factor = (1 - dist / radius);
-          glow = factor;
-          sx += (dx / dist) * factor * 7;
-          sy += (dy / dist) * factor * 7;
+        const dist = Math.hypot(sx - pointer.x, sy - pointer.y);
+        if (dist < radius) {
+          glow = 1 - dist / radius;
         }
       }
       coords[i] = [sx, sy, glow];
