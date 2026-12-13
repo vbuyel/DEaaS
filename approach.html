@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>DEaaS Approach: Pipeline architecture and Law 99-Z compliance</title>
-<meta name="description" content="How our team combines Python, PostgreSQL, Airflow, and dbt data pipelines with Belarus Law 99-Z and GDPR privacy controls in one sprint.">
+<title>DEaaS Approach: Pipeline architecture and privacy compliance</title>
+<meta name="description" content="How our team combines Python, PostgreSQL, Airflow, and dbt data pipelines with GDPR and international privacy controls in one sprint.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="DEaaS Approach: Pipeline architecture and Law 99-Z compliance">
+<meta property="og:title" content="DEaaS Approach: Pipeline architecture and privacy compliance">
 <meta property="og:description" content="Technical data engineering and personal data law implemented together for SMBs.">
 <meta property="og:image" content="share.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -69,7 +69,7 @@
             <div class="menu-col span-4">
               <p class="t-label" data-i18n="nav.m_meth">Methodology</p>
               <a href="approach.html#architecture" data-i18n="nav.m_arch">Pipeline &amp; PII Architecture</a>
-              <a href="approach.html#frameworks" data-i18n="nav.m_law">Belarus Law 99-Z &amp; GDPR</a>
+              <a href="approach.html#frameworks" data-i18n="nav.m_law">Privacy Law &amp; GDPR</a>
               <a href="about.html#boundaries" data-i18n="nav.m_bnd">Scope &amp; Boundaries</a>
             </div>
           </div>
@@ -133,14 +133,14 @@
             <span class="rows__value">02</span>
           </li>
           <li>
-            <span class="rows__name"><span data-i18n="ap.a3t">Reporting &amp; register</span><small data-i18n="ap.a3d">BI reads clean tables; Law 99-Z register reflects real fields and retention.</small></span>
+            <span class="rows__name"><span data-i18n="ap.a3t">Reporting &amp; register</span><small data-i18n="ap.a3d">BI reads clean tables; processing register reflects real fields and retention.</small></span>
             <span class="rows__value">03</span>
           </li>
         </ul>
       </div>
       <div class="span-6 start-7">
         <div class="diagram-frame">
-          <div class="dg" data-still data-diagram='{"layout":"fanin","still":true,"alt":"CRM, Billing, Google Analytics, and Postgres flow into a masked Warehouse and then into BI and Compliance Register.","sources":[{"label":"Postgres","icon":"postgres","sub":"App & billing"},{"label":"HubSpot","icon":"hubspot","sub":"CRM records"},{"label":"GA4","icon":"google-analytics","sub":"Web events"},{"label":"Python","icon":"python","sub":"API extracts"}],"target":{"label":"Masked DWH","icon":"ui:database"},"then":{"label":"BI & 99-Z","icon":"ui:chart-column","meta":"Verified"}}'></div>
+          <div class="dg" data-still data-diagram='{"layout":"fanin","still":true,"alt":"CRM, Billing, Google Analytics, and Postgres flow into a masked Warehouse and then into BI and Compliance Register.","sources":[{"label":"Postgres","icon":"postgres","sub":"App & billing"},{"label":"HubSpot","icon":"hubspot","sub":"CRM records"},{"label":"GA4","icon":"google-analytics","sub":"Web events"},{"label":"Python","icon":"python","sub":"API extracts"}],"target":{"label":"Masked DWH","icon":"ui:database"},"then":{"label":"BI & RoPA","icon":"ui:chart-column","meta":"Verified"}}'></div>
         </div>
       </div>
     </div>
@@ -172,12 +172,12 @@
       <div class="span-6 start-7">
         <div class="section-head">
           <h2 data-i18n="ap.l_h2">Legal and governance methodology</h2>
-          <p data-i18n="ap.l_sub">Grounded in Belarus Law No. 99-Z enforcement standards and practical EU GDPR readiness.</p>
+          <p data-i18n="ap.l_sub">Grounded in international data protection standards and practical GDPR readiness.</p>
         </div>
         <ul class="rows">
           <li>
-            <span class="rows__name"><span data-i18n="ap.l1t">Belarus Law No. 99-Z</span><small data-i18n="ap.l1d">Granular prior consent notices, operator registers, and 15-day erasure procedures.</small></span>
-            <span class="rows__value" data-i18n="ap.l1v">NCPD</span>
+            <span class="rows__name"><span data-i18n="ap.l1t">Consent &amp; retention</span><small data-i18n="ap.l1d">Granular consent notices, processing registers, and data erasure procedures.</small></span>
+            <span class="rows__value" data-i18n="ap.l1v">RoPA</span>
           </li>
           <li>
             <span class="rows__name"><span data-i18n="ap.l2t">Vendor &amp; DPA governance</span><small data-i18n="ap.l2d">Data Processing Agreements with cloud hosts, CRM vendors, and analytics sub-processors.</small></span>
@@ -199,7 +199,7 @@
       <div class="section-head--split">
         <div>
           <h2 id="close-h" data-i18n="ft.h2">Map your data and legal risks in two weeks</h2>
-          <p class="t-lead" data-i18n="ft.lead">Independent consulting team based in Minsk, Belarus. Pilot audit slots open for SMB teams.</p>
+          <p class="t-lead" data-i18n="ft.lead">Independent international consulting team.</p>
         </div>
         <a class="btn btn--primary" href="index.html#audit"><span data-i18n="cta">Book a Consultation</span><svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
       </div>
@@ -211,7 +211,7 @@
       <div class="grid">
         <div class="span-4 stack-4">
           <a class="nav__logo" href="index.html"><span class="mark" data-mark="arc" aria-hidden="true"></span>DEaaS</a>
-          <p class="footer__lede" data-i18n="ft.lede">Data Engineering &amp; Advisory Services in Minsk, Belarus.</p>
+          <p class="footer__lede" data-i18n="ft.lede">International Data Engineering &amp; Advisory Services.</p>
         </div>
         <div class="span-2 start-7 footer__col">
           <h3 data-i18n="ft.c1">Practice</h3>
@@ -225,7 +225,7 @@
           <h3 data-i18n="ft.c2">Expertise</h3>
           <ul>
             <li><a href="approach.html#architecture" data-i18n="ft.l_eng">Pipeline &amp; PII</a></li>
-            <li><a href="approach.html#frameworks" data-i18n="ft.l_law">Law 99-Z &amp; GDPR</a></li>
+            <li><a href="approach.html#frameworks" data-i18n="ft.l_law">Privacy Law &amp; GDPR</a></li>
             <li><a href="about.html#boundaries" data-i18n="ft.l_bnd">Boundaries</a></li>
           </ul>
         </div>
@@ -234,7 +234,7 @@
           <ul>
             <li><a href="about.html" data-i18n="nav.about">About</a></li>
             <li><a href="about.html#contact-form" data-i18n="ft.l_con">Contact</a></li>
-            <li data-i18n="ft.loc">Minsk, Belarus</li>
+            <li data-i18n="ft.loc">International / Remote</li>
           </ul>
         </div>
       </div>
