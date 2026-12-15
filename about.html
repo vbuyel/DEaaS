@@ -168,17 +168,17 @@
           <h2 id="cf-h" data-i18n="form.h2">Book a Consultation</h2>
           <p data-i18n="ab.cf_sub">Tell us about your current reporting stack or privacy / GDPR timeline. Our team replies within one business day.</p>
         </div>
-        <form class="form" action="mailto:audit@dasconsulting.example" method="post" enctype="text/plain" data-endpoint="" data-sent="Your audit request is in. Our team replies within one business day." novalidate>
+        <form class="form contact-form" action="mailto:audit@dasconsulting.example" method="post" enctype="text/plain" data-endpoint="" data-sent="Your consultation request is in. Our team replies within one business day." novalidate>
           <div class="audit-form-grid">
             <div class="field">
               <label for="a-name" data-i18n="form.l1">Your name *</label>
               <input id="a-name" name="name" type="text" autocomplete="name" required aria-describedby="a-name-err">
-              <p class="field__error" id="a-name-err" hidden data-i18n="form.e1">Write your name so we know who to address.</p>
+              <p class="field__error" id="a-name-err" hidden data-i18n="form.e1">Write your name.</p>
             </div>
             <div class="field">
               <label for="a-email" data-i18n="form.l2">Work email *</label>
               <input id="a-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="a-email-err">
-              <p class="field__error" id="a-email-err" hidden data-i18n="form.e2">Write a work email address containing an @.</p>
+              <p class="field__error" id="a-email-err" hidden data-i18n="form.e2">Write a valid work email.</p>
             </div>
           </div>
           <div class="audit-form-grid">
@@ -190,19 +190,24 @@
             <div class="field">
               <label for="a-focus" data-i18n="form.l4">Primary need *</label>
               <select id="a-focus" name="focus" required aria-describedby="a-focus-err">
-                <option value="Combined Data & Compliance Audit" data-i18n="form.o1">Combined Data &amp; Compliance Audit</option>
-                <option value="Analytics pipelines & reporting quality" data-i18n="form.o2">Analytics pipelines &amp; reporting quality</option>
+                <option value="Data & Compliance Audit" data-i18n="form.o1">Data &amp; Compliance Audit</option>
+                <option value="Analytics pipelines & architecture" data-i18n="form.o2">Analytics pipelines &amp; architecture</option>
                 <option value="Privacy compliance & DPAs" data-i18n="form.o3">Privacy compliance &amp; DPAs</option>
-                <option value="PII masking & GDPR readiness" data-i18n="form.o4">PII masking &amp; GDPR readiness</option>
+                <option value="Agency technical partnership" data-i18n="form.o4">Agency technical partnership</option>
               </select>
-              <p class="field__error" id="a-focus-err" hidden data-i18n="form.e4">Select your primary focus area.</p>
+              <p class="field__error" id="a-focus-err" hidden data-i18n="form.e4">Select your primary need.</p>
             </div>
+          </div>
+          <div class="field">
+            <label for="a-msg" data-i18n="form.l5">Project summary or your message</label>
+            <textarea id="a-msg" name="message" rows="4" aria-describedby="a-msg-err"></textarea>
+            <p class="field__error" id="a-msg-err" hidden></p>
           </div>
           <div class="btn-row">
             <button class="btn btn--primary" type="submit" data-i18n="cta">Book a Consultation</button>
           </div>
           <p class="form__status" role="status" data-form-status></p>
-          <p class="t-small muted" data-i18n="form.note">Our team reviews every inquiry and replies within one business day.</p>
+          <p class="t-small muted" data-i18n="form.note">Reply within one business day.</p>
         </form>
       </div>
       <div class="span-6 start-7">

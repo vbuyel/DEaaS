@@ -701,10 +701,6 @@ footer.closing .footer__legal {
   gap: var(--s-4);
 }
 
-.audit-form-grid + .audit-form-grid {
-  grid-template-columns: 1fr;
-}
-
 .form .field select {
   width: 100%;
   min-height: 48px;
