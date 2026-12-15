@@ -9,7 +9,8 @@
 
   const reducedMq = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
   const desktopMq = window.matchMedia && window.matchMedia('(min-width: 1024px) and (hover: hover) and (pointer: fine)');
-  const isInteractive = () => !(reducedMq && reducedMq.matches) && (!desktopMq || desktopMq.matches);
+  const shouldAnimate = () => !(reducedMq && reducedMq.matches);
+  const isCursorInteractive = () => shouldAnimate() && (!desktopMq || desktopMq.matches);
 
   // Normalized [x, y] continent outlines (0..1 equirectangular-like projection tuned for hero)
   const CONTINENTS = [
@@ -134,8 +135,10 @@
     canvas.style.width = width + 'px';
     canvas.style.height = height + 'px';
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    if (!isInteractive()) {
+    if (!isCursorInteractive()) {
       pointer.active = false;
+    }
+    if (!shouldAnimate()) {
       if (rafId) {
         cancelAnimationFrame(rafId);
         rafId = 0;
@@ -148,7 +151,7 @@
 
   const heroSection = canvas.closest('section') || canvas.parentElement;
   heroSection.addEventListener('pointermove', (e) => {
-    if (!isInteractive() || e.pointerType === 'touch') return;
+    if (!isCursorInteractive() || e.pointerType === 'touch') return;
     const rect = canvas.getBoundingClientRect();
     pointer.x = e.clientX - rect.left;
     pointer.y = e.clientY - rect.top;
@@ -176,7 +179,8 @@
   }
 
   function render(now) {
-    const interactive = isInteractive();
+    const animate = shouldAnimate();
+    const cursorActive = pointer.active && isCursorInteractive();
     const t = now * 0.001;
 
     // Deep midnight navy ocean gradient
@@ -220,7 +224,7 @@
       const n = nodes[i];
       const [sx, sy] = toScreen(n.bx, n.by);
       let glow = 0;
-      if (pointer.active && interactive) {
+      if (cursorActive) {
         const dist = Math.hypot(sx - pointer.x, sy - pointer.y);
         if (dist < radius) {
           glow = 1 - dist / radius;
@@ -245,8 +249,8 @@
       ctx.stroke();
     }
 
-    // Draw cursor-to-node dynamic filaments
-    if (pointer.active && interactive) {
+    // Draw cursor-to-node dynamic filaments (desktop only)
+    if (cursorActive) {
       const linkDist = 150;
       for (let i = 0; i < coords.length; i++) {
         const [sx, sy] = coords[i];
@@ -285,7 +289,7 @@
       ctx.quadraticCurveTo(mx, my, x2, y2);
       ctx.stroke();
 
-      if (interactive) {
+      if (animate) {
         const p = (t * arc.speed + arc.offset) % 1;
         const inv = 1 - p;
         const px = inv * inv * x1 + 2 * inv * p * mx + p * p * x2;
@@ -302,7 +306,7 @@
       const n = nodes[i];
       const [sx, sy, glow] = coords[i];
       if (n.hub) {
-        const pulse = !interactive ? 0.5 : 0.5 + 0.5 * Math.sin(t * 2.2 + n.phase);
+        const pulse = !animate ? 0.5 : 0.5 + 0.5 * Math.sin(t * 2.2 + n.phase);
         ctx.fillStyle = `rgba(130, 206, 255, ${(0.18 + pulse * 0.22 + glow * 0.3).toFixed(3)})`;
         ctx.beginPath();
         ctx.arc(sx, sy, 6 + pulse * 2.5, 0, Math.PI * 2);
@@ -324,7 +328,7 @@
       }
     }
 
-    if (interactive) {
+    if (animate) {
       rafId = requestAnimationFrame(render);
     } else {
       rafId = 0;
