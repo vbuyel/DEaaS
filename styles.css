@@ -792,7 +792,7 @@ footer.closing .footer__legal {
 .contact-segments__dot {
   width: 8px;
   height: 8px;
-  margin-top: 7px;
+  margin-top: 6px;
   border-radius: 2px;
   background: var(--brand-blue);
   flex: 0 0 8px;
@@ -806,7 +806,7 @@ footer.closing .footer__legal {
   color: var(--brand-black);
 }
 
-.contact-segments span {
+.contact-segments div > span {
   display: block;
   font-size: 13px;
   line-height: 1.45;
