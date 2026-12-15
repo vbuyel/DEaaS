@@ -171,24 +171,24 @@
         <form class="form" action="mailto:audit@dasconsulting.example" method="post" enctype="text/plain" data-endpoint="" data-sent="Your audit request is in. Our team replies within one business day." novalidate>
           <div class="audit-form-grid">
             <div class="field">
-              <label for="a-name" data-i18n="form.l1">Your name</label>
+              <label for="a-name" data-i18n="form.l1">Your name *</label>
               <input id="a-name" name="name" type="text" autocomplete="name" required aria-describedby="a-name-err">
               <p class="field__error" id="a-name-err" hidden data-i18n="form.e1">Write your name so we know who to address.</p>
             </div>
             <div class="field">
-              <label for="a-email" data-i18n="form.l2">Work email</label>
+              <label for="a-email" data-i18n="form.l2">Work email *</label>
               <input id="a-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="a-email-err">
               <p class="field__error" id="a-email-err" hidden data-i18n="form.e2">Write a work email address containing an @.</p>
             </div>
           </div>
           <div class="audit-form-grid">
             <div class="field">
-              <label for="a-company" data-i18n="form.l3">Company</label>
+              <label for="a-company" data-i18n="form.l3">Company *</label>
               <input id="a-company" name="company" type="text" autocomplete="organization" required aria-describedby="a-company-err">
               <p class="field__error" id="a-company-err" hidden data-i18n="form.e3">Write your company name.</p>
             </div>
             <div class="field">
-              <label for="a-focus" data-i18n="form.l4">Primary need</label>
+              <label for="a-focus" data-i18n="form.l4">Primary need *</label>
               <select id="a-focus" name="focus" required aria-describedby="a-focus-err">
                 <option value="Combined Data & Compliance Audit" data-i18n="form.o1">Combined Data &amp; Compliance Audit</option>
                 <option value="Analytics pipelines & reporting quality" data-i18n="form.o2">Analytics pipelines &amp; reporting quality</option>
