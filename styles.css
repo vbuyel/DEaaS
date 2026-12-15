@@ -339,6 +339,7 @@ footer.closing .footer__legal {
   text-transform: uppercase;
   color: var(--muted);
   margin-top: 2px;
+  white-space: nowrap;
 }
 
 /* Rows helper */
@@ -968,9 +969,6 @@ footer.closing .footer__legal {
     justify-content: flex-start;
     gap: 10px 18px;
     font-size: 13px;
-  }
-  .nav__logo-sub {
-    display: none;
   }
   .audit-form-grid,
   .contact-form .audit-form-grid + .audit-form-grid {
