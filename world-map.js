@@ -7,7 +7,9 @@
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
 
-  const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reducedMq = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+  const desktopMq = window.matchMedia && window.matchMedia('(min-width: 1024px) and (hover: hover) and (pointer: fine)');
+  const isInteractive = () => !(reducedMq && reducedMq.matches) && (!desktopMq || desktopMq.matches);
 
   // Normalized [x, y] continent outlines (0..1 equirectangular-like projection tuned for hero)
   const CONTINENTS = [
@@ -120,6 +122,8 @@
 
   const pointer = { x: -9999, y: -9999, active: false };
 
+  let rafId = 0;
+
   function resize() {
     const rect = canvas.parentElement.getBoundingClientRect();
     width = Math.max(320, rect.width);
@@ -130,10 +134,21 @@
     canvas.style.width = width + 'px';
     canvas.style.height = height + 'px';
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (!isInteractive()) {
+      pointer.active = false;
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+      render(0);
+    } else if (!rafId) {
+      rafId = requestAnimationFrame(render);
+    }
   }
 
   const heroSection = canvas.closest('section') || canvas.parentElement;
   heroSection.addEventListener('pointermove', (e) => {
+    if (!isInteractive() || e.pointerType === 'touch') return;
     const rect = canvas.getBoundingClientRect();
     pointer.x = e.clientX - rect.left;
     pointer.y = e.clientY - rect.top;
@@ -145,7 +160,6 @@
   });
 
   window.addEventListener('resize', resize);
-  resize();
 
   // Static aspect-preserving cover projection (16:9 world map, never squished or shifted)
   function toScreen(nx, ny) {
@@ -161,8 +175,8 @@
     return [offX + nx * mapW, offY + ny * mapH];
   }
 
-  let rafId = 0;
   function render(now) {
+    const interactive = isInteractive();
     const t = now * 0.001;
 
     // Deep midnight navy ocean gradient
@@ -206,7 +220,7 @@
       const n = nodes[i];
       const [sx, sy] = toScreen(n.bx, n.by);
       let glow = 0;
-      if (pointer.active && !reduced) {
+      if (pointer.active && interactive) {
         const dist = Math.hypot(sx - pointer.x, sy - pointer.y);
         if (dist < radius) {
           glow = 1 - dist / radius;
@@ -232,7 +246,7 @@
     }
 
     // Draw cursor-to-node dynamic filaments
-    if (pointer.active && !reduced) {
+    if (pointer.active && interactive) {
       const linkDist = 150;
       for (let i = 0; i < coords.length; i++) {
         const [sx, sy] = coords[i];
@@ -271,7 +285,7 @@
       ctx.quadraticCurveTo(mx, my, x2, y2);
       ctx.stroke();
 
-      if (!reduced) {
+      if (interactive) {
         const p = (t * arc.speed + arc.offset) % 1;
         const inv = 1 - p;
         const px = inv * inv * x1 + 2 * inv * p * mx + p * p * x2;
@@ -288,7 +302,7 @@
       const n = nodes[i];
       const [sx, sy, glow] = coords[i];
       if (n.hub) {
-        const pulse = reduced ? 0.5 : 0.5 + 0.5 * Math.sin(t * 2.2 + n.phase);
+        const pulse = !interactive ? 0.5 : 0.5 + 0.5 * Math.sin(t * 2.2 + n.phase);
         ctx.fillStyle = `rgba(130, 206, 255, ${(0.18 + pulse * 0.22 + glow * 0.3).toFixed(3)})`;
         ctx.beginPath();
         ctx.arc(sx, sy, 6 + pulse * 2.5, 0, Math.PI * 2);
@@ -310,11 +324,15 @@
       }
     }
 
-    if (!reduced) {
+    if (interactive) {
       rafId = requestAnimationFrame(render);
+    } else {
+      rafId = 0;
     }
   }
 
-  rafId = requestAnimationFrame(render);
-  window.addEventListener('pagehide', () => cancelAnimationFrame(rafId));
+  resize();
+  window.addEventListener('pagehide', () => {
+    if (rafId) cancelAnimationFrame(rafId);
+  });
 })();
