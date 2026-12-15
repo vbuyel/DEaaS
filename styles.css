@@ -195,40 +195,64 @@ main > section.hero.hero--worldmap > .wrap > .hero__gma-col {
 }
 
 footer.closing.footer--compact {
-  padding-top: 28px;
-  padding-bottom: 24px;
+  height: auto;
+  min-height: 0;
+  padding-top: 24px;
+  padding-bottom: 18px;
   border-top: 1px solid var(--hairline);
 }
 
-footer.closing .closing__links {
-  gap: 20px;
+footer.closing.footer--compact > .wrap {
+  display: block;
+  height: auto;
 }
 
-footer.closing .closing__links .grid {
-  row-gap: 16px;
+footer.closing.footer--compact .closing__links {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+  gap: 12px;
 }
 
-footer.closing .footer__col h3 {
-  margin: 0 0 8px;
-  font-size: 13px;
+footer.closing.footer--compact .closing__links .grid {
+  row-gap: 12px;
 }
 
-footer.closing .footer__col ul {
+footer.closing.footer--compact .stack-4 {
   gap: 6px;
 }
 
-footer.closing .footer__col li,
-footer.closing .footer__col a,
-footer.closing .footer__lede {
-  font-size: 14px;
+footer.closing.footer--compact .footer__lede {
+  font-family: var(--font-text);
+  font-weight: 400;
+  font-size: 13px;
   line-height: 1.4;
+  letter-spacing: 0;
+  color: var(--muted);
+  max-width: 32ch;
+  margin: 0;
+}
+
+footer.closing .footer__col h3 {
+  margin: 0 0 6px;
+  font-size: 12px;
+}
+
+footer.closing .footer__col ul {
+  gap: 4px;
+}
+
+footer.closing .footer__col li,
+footer.closing .footer__col a {
+  font-size: 13px;
+  line-height: 1.35;
 }
 
 footer.closing .footer__legal {
-  margin-top: 20px;
-  padding-top: 14px;
-  gap: 12px;
-  font-size: 13px;
+  margin-top: 16px;
+  padding-top: 10px;
+  gap: 10px;
+  font-size: 12px;
 }
 
 .hero--worldmap h1 {
