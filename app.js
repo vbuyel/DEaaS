@@ -1,4 +1,4 @@
-/* DAS Consulting — EN / RU bilingual switcher.
+/* DataLex Consulting — EN / RU bilingual switcher.
    Preserves system.js, motion.js, layout.js, and moments.js behavior. */
 (() => {
   const RU = {
@@ -86,7 +86,7 @@
 
     'ft.h2': 'Получите понятную карту данных и правовых рисков',
     'ft.lead': 'Независимая международная консалтинговая команда.',
-    'ft.lede': 'DAS Consulting — Data & Advisory Services.',
+    'ft.lede': 'DataLex Consulting — Data Engineering & Privacy Advisory.',
     'ft.c1': 'Практика',
     'ft.c2': 'Экспертиза',
     'ft.c3': 'Агентство',
@@ -187,7 +187,7 @@
     'ap.l3t': 'Готовность к GDPR',
     'ap.l3d': 'Карта RoPA и выверка документов (адвокатура в ЕС — через партнеров).',
 
-    'ab.kicker': 'О DAS Consulting / Международная практика',
+    'ab.kicker': 'О DataLex Consulting / Международная практика',
     'ab.h1': 'Выделенная команда для данных и права',
     'ab.lead': 'Международная бутиковая команда, объединяющая инженерию данных для SMB и правовую экспертизу по ПДн.',
     'ab.sec': 'Наши границы',
@@ -219,10 +219,10 @@
   };
 
   const RU_TITLES = {
-    home: 'DAS Consulting: Инженерия данных. Приватность по умолчанию.',
-    services: 'Услуги DAS Consulting: Инженерия данных, приватность и аудит за 2 недели',
-    approach: 'Подход DAS Consulting: Архитектура пайплайнов и комплаенс ПДн',
-    about: 'О DAS Consulting: Международная команда по данным и праву'
+    home: 'DataLex Consulting: Инженерия данных. Приватность по умолчанию.',
+    services: 'Услуги DataLex Consulting: Инженерия данных, приватность и аудит за 2 недели',
+    approach: 'Подход DataLex Consulting: Архитектура пайплайнов и комплаенс ПДн',
+    about: 'О DataLex Consulting: Международная команда по данным и праву'
   };
 
   const enCache = new Map();

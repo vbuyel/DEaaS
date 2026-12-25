@@ -1,4 +1,4 @@
-/* DAS Consulting — Interactive Blue Wireframe World Network Map
+/* DataLex Consulting — Interactive Blue Wireframe World Network Map
    Renders simplified continent meshes, curved global data arcs with light pulses,
    and smooth cursor-reactive node illumination + parallax. */
 (() => {

@@ -1,4 +1,4 @@
-/* DEaaS — Independent Data Engineering & Advisory Services
+/* DataLex Consulting — Independent Data Engineering & Privacy Advisory
    Strict 3-color architecture: #FFFFFF, #000000, #1E4B8F
    Type: Urbanist + DM Mono
    Built on assets/system.css, assets/layout/layout.css, assets/motion/motion.css */
@@ -59,6 +59,16 @@ footer.closing .closing__links {
 .nav__logo {
   font-weight: 600;
   letter-spacing: -0.02em;
+}
+
+.nav__logo img {
+  display: block;
+  height: 40px;
+  width: auto;
+}
+
+.footer .nav__logo img {
+  height: 38px;
 }
 
 .nav__link[aria-current="page"] {
@@ -948,6 +958,9 @@ footer.closing .footer__legal {
 }
 
 @media (max-width: 639px) {
+  .nav__logo img {
+    height: 32px;
+  }
   footer.closing,
   footer.closing.footer--compact {
     padding-top: 24px;
