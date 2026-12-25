@@ -61,14 +61,17 @@ footer.closing .closing__links {
   letter-spacing: -0.02em;
 }
 
-.nav__logo img {
+.nav__logo img,
+header.nav .nav__logo img {
   display: block;
-  height: 40px;
+  height: 44px;
   width: auto;
 }
 
-.footer .nav__logo img {
-  height: 38px;
+.footer .nav__logo img,
+footer.footer .nav__logo img {
+  height: 54px;
+  width: auto;
 }
 
 .nav__link[aria-current="page"] {
@@ -958,8 +961,13 @@ footer.closing .footer__legal {
 }
 
 @media (max-width: 639px) {
-  .nav__logo img {
-    height: 32px;
+  .nav__logo img,
+  header.nav .nav__logo img {
+    height: 34px;
+  }
+  .footer .nav__logo img,
+  footer.footer .nav__logo img {
+    height: 44px;
   }
   footer.closing,
   footer.closing.footer--compact {
